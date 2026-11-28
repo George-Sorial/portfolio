@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens
+   Change colours here. Every component reads these variables, either directly
+   or through the Tailwind utilities mapped in @theme below
+   (e.g. bg-navy-900, text-gold-700, border-rule).
+   ========================================================================== */
+:root {
+  /* Navy */
+  --navy-900: #0b1f3a; /* nav, hero, footer, headings */
+  --navy-800: #12294a; /* panels on navy */
+  --navy-line: #22385a; /* hairlines on navy */
+
+  /* Accents */
+  --sky-500: #7399c6; /* outline buttons, links on navy */
+  --gold-400: #c9a96e; /* gold on navy ONLY */
+  --gold-700: #8a6a2f; /* gold for small text on white / stone */
+
+  /* Neutrals */
+  --stone-100: #f7f4ee; /* warm bands */
+  --ink: #1a1a1a;
+  --ink-muted: #4a4f57;
+  --ink-subtle: #5b6573;
+  --surface: #ffffff;
+  --rule: #dce1e8;
+
+  /* Supporting tones (derived, AA-checked) */
+  --on-navy: #ffffff;
+  --on-navy-muted: #a9b6c8; /* secondary text on navy (7.9:1) */
+  --on-navy-statement: #b8c7da; /* hero italic statement */
+  --tag: #f2f4f7;
+  --todo-bg: #fff8e6;
+
+  /* Font families — one token each. Swap the font in app/fonts.ts. */
+  --font-display: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter-tight), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Layout */
+  --nav-h: 72px;
+  --content-max: 1240px;
+  --gutter: 32px;
+}
+
+@theme inline {
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-line: var(--navy-line);
+  --color-sky-500: var(--sky-500);
+  --color-gold-400: var(--gold-400);
+  --color-gold-700: var(--gold-700);
+  --color-stone-100: var(--stone-100);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-surface: var(--surface);
+  --color-rule: var(--rule);
+  --color-on-navy: var(--on-navy);
+  --color-on-navy-muted: var(--on-navy-muted);
+  --color-on-navy-statement: var(--on-navy-statement);
+  --color-tag: var(--tag);
+  --color-todo-bg: var(--todo-bg);
+
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+
+  /* Square geometry everywhere */
+  --radius-none: 0;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+html {
+  scroll-padding-top: var(--nav-h);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--gold-400);
+  color: var(--navy-900);
+}
+
+/* Focus rings: 2px navy on light surfaces, 2px gold on navy surfaces. */
+:focus-visible {
+  outline: 2px solid var(--navy-900);
+  outline-offset: 3px;
+}
+.on-navy :focus-visible,
+.on-navy:focus-visible {
+  outline-color: var(--gold-400);
+}
+}
+
+/* ==========================================================================
+   Type scale
+   ========================================================================== */
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 8vw, 96px);
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+}
+
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 52px);
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+@utility type-eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+@utility type-figure {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--content-max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility band-y {
+  padding-block: 72px;
+  @media (width >= 768px) {
+    padding-block: 112px;
+  }
+}
+
+/* Smaller gutter on very small screens so 375px still breathes. */
+@media (width < 480px) {
+  :root {
+    --gutter: 20px;
+  }
+}
+
+/* ==========================================================================
+   Images: greyscale by default, colour on hover (300ms)
+   ========================================================================== */
+@layer components {
+.media-mono {
+  filter: grayscale(1);
+  transition: filter 300ms ease-out;
+}
+.group:hover .media-mono,
+.group:focus-visible .media-mono,
+.media-mono:hover {
+  filter: grayscale(0);
+}
+}
+
+/* ==========================================================================
+   Project filter (driven by data attributes so cards stay server-rendered)
+   ========================================================================== */
+[data-filter="software"] > [data-category="hardware"],
+[data-filter="hardware"] > [data-category="software"] {
+  display: none;
+}
+
+/* ==========================================================================
+   Motion: respect reduced-motion even if JS styles are applied inline.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Long-form case-study prose (MDX bodies)
+   ========================================================================== */
+@layer components {
+.prose-note {
+  color: var(--ink-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.prose-note > * + * {
+  margin-top: 1.1em;
+}
+.prose-note h2,
+.prose-note h3 {
+  color: var(--navy-900);
+  font-family: var(--font-display);
+  line-height: 1.2;
+  margin-top: 1.8em;
+}
+.prose-note h2 {
+  font-size: 28px;
+}
+.prose-note h3 {
+  font-size: 22px;
+}
+.prose-note strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.prose-note ul,
+.prose-note ol {
+  padding-left: 1.25em;
+}
+.prose-note ul {
+  list-style: square;
+}
+.prose-note ol {
+  list-style: decimal;
+}
+.prose-note li + li {
+  margin-top: 0.4em;
+}
+.prose-note li::marker {
+  color: var(--gold-700);
+}
+.prose-note a {
+  color: var(--navy-900);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-700);
+  text-underline-offset: 3px;
+}
+.prose-note code {
+  background: var(--tag);
+  font-family: var(--font-code);
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+}
+}
