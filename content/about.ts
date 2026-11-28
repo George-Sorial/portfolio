@@ -12,7 +12,7 @@ export const site = {
    * robots.txt and Open Graph tags. Update it after your first Vercel deploy
    * (Vercel → Project → Domains shows it) or when you add a custom domain.
    */
-  url: "https://george-sorial.vercel.app",
+  url: "https://portfolio-orcin-eta-dv9ur9q06i.vercel.app",
   location: "London",
   title: "George Sorial — Robotics & AI · London",
   description:
