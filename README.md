@@ -137,7 +137,7 @@ All in `content/about.ts`:
 - `about.statement`: the large personal statement
 - `about.portrait`: set `src` (e.g. `/images/portrait.webp`) and the real `width`/`height`.
   While `src` is empty, a placeholder is shown.
-- `about.education`, `about.capabilities`
+- `about.education`, `about.skills`
 - `contact`: email, GitHub, LinkedIn (put the full LinkedIn URL in place of the `[TODO]`)
 - `site.url`: **update this after your first deploy** (see below). It is used for canonical
   URLs, the sitemap, robots.txt and Open Graph tags.

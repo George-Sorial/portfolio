@@ -36,7 +36,7 @@ export function personJsonLd() {
       "@type": "CollegeOrUniversity",
       name: about.education.university,
     },
-    knowsAbout: about.capabilities.flatMap((c) => c.items),
+    knowsAbout: ["Robotics", "Reinforcement learning", "3D computer vision", "Distributed systems", "ROS 2"],
     ...(memberOf.length ? { memberOf } : {}),
     sameAs,
   };
