@@ -142,7 +142,7 @@ export function CaseStudyPage({
       {/* Body */}
       <div className="bg-surface band-y">
         <div className="container-page">
-          {project.media && <Media media={project.media} priority mono={false} sizes="(min-width: 1240px) 1240px, 100vw" />}
+          {project.media && <Media media={project.media} priority mono={false} natural sizes="(min-width: 1240px) 1240px, 100vw" />}
           {project.tags.length > 0 && <Tags tags={project.tags} className="mt-6" />}
 
           <div className="mt-16 space-y-16">

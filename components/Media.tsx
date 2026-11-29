@@ -14,19 +14,28 @@ export function Media({
   priority = false,
   sizes = "(min-width: 1024px) 50vw, 100vw",
   mono = true,
+  natural = false,
 }: {
   media: MediaType;
   className?: string;
   priority?: boolean;
   sizes?: string;
   mono?: boolean;
+  /** Show at the file's own aspect ratio instead of the 16:10 crop (case-study hero). */
+  natural?: boolean;
 }) {
-  const frame = cn("relative aspect-[16/10] w-full overflow-hidden bg-navy-900", className);
-  const fill = cn("h-full w-full object-cover", mono && "media-mono");
+  const contain = media.type === "image" && media.fit === "contain";
+  const frame = cn(
+    "relative w-full overflow-hidden bg-navy-900",
+    !natural && "aspect-[16/10]",
+    className,
+  );
+  const frameStyle = natural ? { aspectRatio: `${media.width} / ${media.height}` } : undefined;
+  const fill = cn("h-full w-full", contain && !natural ? "object-contain" : "object-cover", mono && "media-mono");
 
   if (media.type === "video") {
     return (
-      <div className={frame}>
+      <div className={frame} style={frameStyle}>
         <video
           className={fill}
           src={asset(media.src)}
@@ -45,7 +54,7 @@ export function Media({
   }
 
   return (
-    <div className={frame}>
+    <div className={frame} style={frameStyle}>
       <Image
         src={asset(media.src)}
         alt={media.alt}

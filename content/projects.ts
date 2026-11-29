@@ -27,6 +27,8 @@ export type Media =
       alt: string;
       width: number;
       height: number;
+      /** "contain" shows wide images (e.g. side-by-side demos) uncropped in cards. Default "cover". */
+      fit?: "cover" | "contain";
     }
   | {
       type: "video";
@@ -158,30 +160,41 @@ export const projects: Project[] = [
     title: "Video-to-3D reconstruction",
     category: "software",
     domain: "Vision",
-    year: "[TODO year]",
-    status: "[TODO status]",
+    year: "2026",
+    status: "In progress",
     description:
-      "Two pipelines that turn video into 3D: hand-built SLAM with TSDF fusion, and Gaussian Splatting.",
+      "Two pipelines that turn a phone video of a room into 3D: hand-built SLAM with TSDF fusion, and Gaussian Splatting.",
     summary:
-      "Two pipelines that reconstruct a scene from video: a hand-built SLAM pipeline (COLMAP + Depth Anything V2 + Open3D TSDF fusion) and a Gaussian Splatting pipeline.",
+      "Reconstructing a room from a short handheld phone video, two ways: a hand-built, modular SLAM pipeline (COLMAP poses, Depth Anything V2 depth, Open3D TSDF fusion) that produces a textured mesh, and a Gaussian Splatting pipeline that produces a navigable radiance field.",
     tags: ["COLMAP", "Open3D", "3DGS"],
     media: img(
       "video-to-3d-reconstruction",
       "Placeholder diagram of camera poses around a reconstructed point cloud.",
     ),
     facts: {
-      role: "[TODO]",
-      team: "[TODO]",
-      stack: ["COLMAP", "Depth Anything V2", "Open3D", "Gaussian Splatting"],
+      role: "Design and implementation",
+      team: "Individual project",
+      stack: ["Python", "COLMAP", "Depth Anything V2", "Open3D", "Gaussian Splatting"],
     },
     caseStudy: {
-      problem: ["[TODO: what problem the reconstruction solves]"],
-      approach: [
-        "Pipeline 1 is a hand-built SLAM pipeline: COLMAP for camera poses, Depth Anything V2 for monocular depth, and Open3D TSDF fusion to build the mesh.",
-        "Pipeline 2 reconstructs the same footage with Gaussian Splatting.",
+      problem: [
+        "Reconstruct a geometrically consistent 3D scene of a small indoor space from a single handheld phone video, and compare two very different routes: an explicit mesh built from the ground up against an implicit radiance field built on existing frameworks.",
+        "Monocular depth is only correct up to an unknown scale and shift that changes from frame to frame, so fusing it naively gives an inconsistent mesh.",
       ],
-      results: { text: ["[TODO: results and comparison between the two pipelines]"] },
-      next: ["[TODO]"],
+      approach: [
+        "The SLAM pipeline has five stages. Frames are sampled with ffmpeg and filtered for blur. COLMAP recovers camera poses and a sparse point cloud. Depth Anything V2 (metric, indoor) predicts per-frame depth. Each frame's depth is then fitted to COLMAP's sparse depths with a least-squares scale and shift, so all depth lives in one coordinate frame. Finally, Open3D's TSDF volume fuses everything into a single textured mesh.",
+        "The Gaussian Splatting pipeline reuses the same video and COLMAP poses, and trains a splat with Nerfstudio's splatfacto or gsplat. Running both on the same input gives a like-for-like comparison of geometric accuracy against visual fidelity.",
+        "Capture matters as much as code: the camera has to translate through the space, not just rotate, or COLMAP cannot triangulate and the reconstruction fragments.",
+      ],
+      results: {
+        text: [
+          "[TODO: first reconstructions, and the mesh-versus-splat comparison, once they are produced]",
+        ],
+      },
+      next: [
+        "Add trajectory metrics (ATE and RPE) against the COLMAP reference, and test whether hloc or Metric3D v2 reduce scale drift.",
+        "Run the Gaussian Splatting pipeline end to end and compare it with the mesh from the same viewpoints.",
+      ],
     },
     links: { github: "https://github.com/George-Sorial/video-to-3d-recon" },
   },
@@ -191,29 +204,58 @@ export const projects: Project[] = [
     category: "software",
     domain: "Robotics",
     year: "2026",
-    status: "[TODO status]",
+    status: "Completed",
     description:
-      "VLA challenge: driving a simulated robot arm from my own recorded manipulation videos.",
+      "20 webcam demos retargeted onto a simulated Panda: 60/60 successful pick-and-places with anchoring, against 2/60 for naive replay.",
     summary:
-      "For a VLA challenge, I drove a simulated robot arm from my own recorded manipulation videos, using vision-language-action models and world models.",
-    tags: ["VLA", "World models", "Simulation"],
-    media: img(
-      "vla-manipulation-from-demonstrations",
-      "Placeholder diagram of a robot arm reaching for an object.",
-    ),
+      "For a VLA challenge, I recorded 20 demonstrations of myself moving a pyramid between two printed markers, turned each video into a hand trajectory in a metric table frame, and retargeted it onto a simulated Franka Panda. A behaviour-cloning policy trained on those replays then solves 38% of unseen layouts closed loop.",
+    tags: ["Retargeting", "MuJoCo", "Behaviour cloning", "OpenCV"],
+    media: {
+      type: "image",
+      src: "/images/projects/vla-manipulation-from-demonstrations.webp",
+      alt: "Three panels: my webcam demo, a naive replay and an anchored replay on a simulated Franka Panda at a white table.",
+      width: 808,
+      height: 180,
+      fit: "contain",
+    },
+    keyFigures: [
+      { label: "Anchored replay", value: "60/60" },
+      { label: "Naive replay", value: "2/60" },
+      { label: "Learned policy, unseen layouts", value: "38%" },
+      { label: "Median placement error", value: "0.2 cm" },
+    ],
     facts: {
-      role: "[TODO]",
-      team: "[TODO]",
-      stack: ["VLA", "World models", "[TODO]"],
+      role: "Sole author",
+      team: "Individual challenge submission",
+      stack: ["Python", "OpenCV (ArUco)", "MuJoCo", "robosuite", "scikit-learn"],
     },
     caseStudy: {
-      problem: ["[TODO]"],
-      approach: [
-        "I recorded my own manipulation videos and used them to drive a simulated robot arm with VLA / world-model methods.",
-        "[TODO: more detail on the approach]",
+      problem: [
+        "Turn my own webcam demonstrations into robot manipulation. The camera moves, so raw hand pixels mean nothing on their own, and a cheap hand tracker is only accurate to a few centimetres, which is not enough to drive a gripper directly.",
       ],
-      results: { text: ["[TODO]"] },
-      next: ["[TODO]"],
+      approach: [
+        "Two printed ArUco markers give a per-frame homography from the image to the table plane, so every frame becomes the same rectified top-down view in centimetres. The table frame is calibrated automatically: the second marker is measured through the first marker's homography, with nothing measured by hand.",
+        "The pick and place points come from differencing the first and last frames, and the hand path from the foreground that differs from both. Grasp and release are the closest approaches of a robustly smoothed fingertip track to those two points.",
+        "The path is retargeted onto a Franka Panda in robosuite with an operational-space controller and the same 7-D action space as LIBERO. Naive replay applies one fixed transform to my hand path. Anchored replay applies a 2-D similarity warp that pins my grasp onto the cube and my release onto the target, keeping the shape and timing of my motion in between.",
+        "I then trained a goal-conditioned MLP on 117 successful anchored episodes (about 40k steps, with DART-style noise) and evaluated it closed loop on 40 layouts drawn with held-out seeds.",
+      ],
+      results: {
+        figures: [
+          { label: "Anchored replay", value: "60/60" },
+          { label: "Naive replay", value: "2/60" },
+          { label: "Learned policy", value: "15/40" },
+          { label: "Median placement error", value: "0.2 cm" },
+        ],
+        text: [
+          "Across all 20 demos, anchored replay succeeded in 60 of 60 trials (recorded layout and layouts shifted by up to 3 cm and 6 cm), with a median placement error of 0.2 cm. Naive replay succeeded in 2 of 60, with a median error of 6.7 cm.",
+          "The learned behaviour-cloning policy solved 15 of 40 unseen layouts (38%), placing the cube with a median error of 0.6 cm when it succeeded. Almost every failure (22 of 25) was a failure to grasp, caused by averaging multimodal demonstrations into near-zero motion near the cube, an ambiguous gripper decision, and no notion of being done.",
+          "A caveat: anchored success is partly by construction, because the simulator knows the cube and target poses. What the experiment shows is that my recorded path shape, timing and gripper schedule turn into feasible robot motion, and that tracking error alone makes direct replay fail.",
+        ],
+      },
+      next: [
+        "Fine-tune SmolVLA on image versions of the same rollouts and compare base against fine-tuned at layout shifts of 0, 3 and 6 cm. Action-chunking and generative policies are built to fix exactly the failure modes above.",
+        "Replace the hand-model-free tracker with a learned hand-keypoint model, to remove the systematic fingertip bias that makes naive replay fail.",
+      ],
     },
     links: { github: "https://github.com/George-Sorial/humanoid-VLA-challenge" },
   },
