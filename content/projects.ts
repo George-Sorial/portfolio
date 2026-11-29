@@ -29,6 +29,8 @@ export type Media =
       height: number;
       /** "contain" shows wide images (e.g. side-by-side demos) uncropped in cards. Default "cover". */
       fit?: "cover" | "contain";
+      /** Still frame shown until hover, for animated WebP/GIF sources. */
+      poster?: string;
     }
   | {
       type: "video";
@@ -216,6 +218,7 @@ export const projects: Project[] = [
       alt: "A simulated Franka Panda arm picking up a cube from a white table, replaying a demonstration with anchoring.",
       width: 320,
       height: 240,
+      poster: "/images/projects/vla-manipulation-from-demonstrations-poster.webp",
     },
     keyFigures: [
       { label: "Anchored replay", value: "60/60" },

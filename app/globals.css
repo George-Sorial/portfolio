@@ -187,15 +187,6 @@ p {
    Images: greyscale by default, colour on hover (300ms)
    ========================================================================== */
 @layer components {
-.media-mono {
-  filter: grayscale(1);
-  transition: filter 300ms ease-out;
-}
-.group:hover .media-mono,
-.group:focus-visible .media-mono,
-.media-mono:hover {
-  filter: grayscale(0);
-}
 }
 
 /* ==========================================================================
@@ -280,4 +271,13 @@ p {
   font-size: 0.875em;
   padding: 0.1em 0.35em;
 }
+}
+
+/* Project rows: numbered 001, 002 … counting only the rows that are visible. */
+.row-list {
+  counter-reset: row;
+}
+.row-index::before {
+  counter-increment: row;
+  content: "00" counter(row);
 }
