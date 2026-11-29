@@ -7,14 +7,12 @@ import { projects } from "@/content/projects";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Case studies and coursework by George Sorial: robot learning, 3D perception, mechanical design and systems.",
+  description: "Case studies by George Sorial: robot learning, 3D perception, mechanical design and systems.",
   alternates: { canonical: "/work/" },
   openGraph: { url: "/work/" },
 };
 
 export default function WorkIndexPage() {
-  const work = projects.filter((p) => !p.coursework);
-  const coursework = projects.filter((p) => p.coursework);
   return (
     <>
       <header className="on-navy bg-navy-900 text-on-navy">
@@ -32,22 +30,11 @@ export default function WorkIndexPage() {
       <Band tone="white" labelledBy="projects-title">
         <SectionHeader eyebrow="Selected work" title="Projects" id="projects-title" />
         <div className="mt-12 border-t border-rule">
-          {work.map((p) => (
+          {projects.map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
       </Band>
-
-      {coursework.length > 0 && (
-        <Band tone="stone" labelledBy="coursework-title">
-          <SectionHeader eyebrow="QMUL" title="Coursework" id="coursework-title" />
-          <div className="mt-12 border-t border-rule">
-            {coursework.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
-            ))}
-          </div>
-        </Band>
-      )}
     </>
   );
 }

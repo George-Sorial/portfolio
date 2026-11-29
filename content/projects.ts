@@ -9,7 +9,6 @@ import type { Todo } from "@/lib/todo";
    - Order in this array = order in the grid and prev/next on case studies.
    - Exactly one project should have `featured: true`. It is shown as the
      large Featured case study and is left out of the grid.
-   - `coursework: true` projects appear only on the /work index.
    - Any "[TODO ...]" text renders as a visible placeholder chip.
    - Optional long-form write-up: set `mdx: true` and add
      /content/case-studies/<slug>.mdx
@@ -60,7 +59,6 @@ export type Project = {
   summary: string;
   tags: string[];
   featured?: boolean;
-  coursework?: boolean;
   media?: Media;
   /** Large serif figures (featured block + case-study results). */
   keyFigures?: KeyFigure[];
@@ -357,15 +355,13 @@ export const projects: Project[] = [
     links: {},
   },
 
-  /* ---- Coursework: shown on the /work index only ---- */
   {
     slug: "openmanipulator-x-kinematics",
     title: "OpenMANIPULATOR-X kinematics (PoE) & TurtleBot3 control",
     category: "software",
-    domain: "Coursework · EMS627",
+    domain: "Robotics",
     year: "[TODO year]",
     status: "[TODO status]",
-    coursework: true,
     description:
       "Product-of-exponentials kinematics for the OpenMANIPULATOR-X and TurtleBot3 control. EMS627, QMUL.",
     summary:
@@ -392,10 +388,9 @@ export const projects: Project[] = [
     slug: "ros2-gazebo-simulation",
     title: "ROS 2 + Gazebo Harmonic simulation",
     category: "software",
-    domain: "Coursework",
+    domain: "Simulation",
     year: "[TODO year]",
     status: "[TODO status]",
-    coursework: true,
     description: "Robot simulation with ROS 2 and Gazebo Harmonic.",
     summary: "Robot simulation with ROS 2 and Gazebo Harmonic. [TODO: details]",
     tags: ["ROS 2", "Gazebo"],
@@ -418,13 +413,13 @@ export const projects: Project[] = [
 /* ---- Helpers (no need to edit) ---- */
 
 export function getFeaturedProject(): Project {
-  return projects.find((p) => p.featured) ?? projects.filter((p) => !p.coursework)[0];
+  return projects.find((p) => p.featured) ?? projects[0];
 }
 
-/** Home-page grid: everything except the featured project and coursework. */
+/** Home-page list: everything except the featured project. */
 export function getGridProjects(): Project[] {
   const featured = getFeaturedProject();
-  return projects.filter((p) => !p.coursework && p.slug !== featured.slug);
+  return projects.filter((p) => p.slug !== featured.slug);
 }
 
 export function getProject(slug: string): Project | undefined {

@@ -25,7 +25,7 @@ export function WorkSection() {
         ))}
       </FilterableWork>
       <div className="mt-16 border-t border-rule pt-8">
-        <ArrowLink href="/work/">All case studies, including coursework</ArrowLink>
+        <ArrowLink href="/work/">All case studies</ArrowLink>
       </div>
     </Band>
   );

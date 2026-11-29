@@ -78,8 +78,6 @@ grep -rn "\[TODO" content
 
 3. Commit and push. The case-study page is generated automatically.
 
-- **Coursework:** add `coursework: true`. The project then appears only on the `/work` index,
-  not on the home page grid.
 - **Video instead of an image:** use
   `media: { type: "video", src: "/videos/x.mp4", poster: "/images/x.webp", alt, width, height }`.
 - **Long-form write-up (MDX):** set `mdx: true` and create `content/case-studies/<slug>.mdx`.
@@ -94,7 +92,7 @@ project is always shown in the large stone block and is left out of the grid. It
 - `keyFigures`: the large serif numerals
 - the first four `role.bullets` (the full list appears on the case-study page)
 
-If no project is marked, the first non-coursework project is used.
+If no project is marked, the first project is used.
 
 ### Experience
 

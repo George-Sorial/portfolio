@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.map((p) => ({
       url: absoluteUrl(`/work/${p.slug}/`),
       changeFrequency: "monthly" as const,
-      priority: p.coursework ? 0.4 : 0.7,
+      priority: 0.7,
     })),
   ];
 }

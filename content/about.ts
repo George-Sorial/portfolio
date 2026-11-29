@@ -37,7 +37,7 @@ export const hero = {
 /** Short intros shown under section headings. */
 export const sectionIntros = {
   experience: "Research leadership, industry work and the communities I help run.",
-  workIndex: "Every project, with the coursework behind it.",
+  workIndex: "Every project, in one place.",
 };
 
 export type GlanceItem = { label: string; value: string; href?: string };

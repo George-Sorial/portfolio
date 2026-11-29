@@ -119,7 +119,7 @@ export function CaseStudyPage({
             </nav>
             <div className="mt-12 flex flex-wrap items-center gap-3">
               <Eyebrow onNavy rule>
-                {project.coursework ? "Coursework" : categoryLabel} · {project.domain} ·{" "}
+                {categoryLabel} · {project.domain} ·{" "}
                 <Rich text={project.year} />
               </Eyebrow>
               {project.status === "In progress" && (
