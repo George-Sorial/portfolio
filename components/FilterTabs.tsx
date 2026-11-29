@@ -106,7 +106,7 @@ export function FilterableWork({
         role="tabpanel"
         aria-labelledby={`tab-${filter}`}
         data-filter={filter}
-        className={cn("row-list border-t border-rule", filter === "all" ? "mt-16" : "mt-12")}
+        className={cn("border-t border-rule", filter === "all" ? "mt-16" : "mt-12")}
       >
         {children}
       </div>

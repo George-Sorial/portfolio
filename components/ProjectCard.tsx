@@ -52,8 +52,7 @@ export function ProjectCard({
       data-featured-card={featuredCard || undefined}
       className="group relative -mx-4 border-b border-rule px-4 py-5 transition-colors duration-200 ease-out hover:bg-stone-100 focus-within:bg-stone-100"
     >
-      <div className="flex items-start gap-4 md:grid md:grid-cols-[32px_auto_minmax(0,1fr)_150px_48px_20px] md:gap-x-6">
-        <p aria-hidden className="row-index hidden pt-1 font-mono text-[12px] text-ink-subtle md:block" />
+      <div className="flex items-start gap-4 md:grid md:grid-cols-[auto_minmax(0,1fr)_150px_48px_20px] md:gap-x-6">
         {project.media && <Thumb media={project.media} />}
         <div className="min-w-0 flex-1">
           <H className="font-serif text-[22px] leading-[1.2] tracking-[-0.01em] text-navy-900 transition-colors duration-200 ease-out group-hover:text-gold-700 md:text-[24px]">

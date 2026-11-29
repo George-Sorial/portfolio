@@ -272,12 +272,3 @@ p {
   padding: 0.1em 0.35em;
 }
 }
-
-/* Project rows: numbered 001, 002 … counting only the rows that are visible. */
-.row-list {
-  counter-reset: row;
-}
-.row-index::before {
-  counter-increment: row;
-  content: "00" counter(row);
-}

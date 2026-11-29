@@ -31,7 +31,7 @@ export default function WorkIndexPage() {
 
       <Band tone="white" labelledBy="projects-title">
         <SectionHeader eyebrow="Selected work" title="Projects" id="projects-title" />
-        <div className="row-list mt-12 border-t border-rule">
+        <div className="mt-12 border-t border-rule">
           {work.map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
@@ -41,7 +41,7 @@ export default function WorkIndexPage() {
       {coursework.length > 0 && (
         <Band tone="stone" labelledBy="coursework-title">
           <SectionHeader eyebrow="QMUL" title="Coursework" id="coursework-title" />
-          <div className="row-list mt-12 border-t border-rule">
+          <div className="mt-12 border-t border-rule">
             {coursework.map((p) => (
               <ProjectCard key={p.slug} project={p} />
             ))}
