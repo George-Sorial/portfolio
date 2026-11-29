@@ -5,10 +5,6 @@ import { Reveal } from "./Reveal";
 import { Rich, Todo } from "./Todo";
 import { Band, Dash, Eyebrow } from "./ui";
 
-function ColumnTitle({ children }: { children: React.ReactNode }) {
-  return <h3 className="type-eyebrow border-b border-rule pb-3 font-sans text-ink">{children}</h3>;
-}
-
 export function AboutGrid() {
   const { portrait, education, skills } = about;
   return (
@@ -17,7 +13,7 @@ export function AboutGrid() {
         <span id="about-title">About</span>
       </Eyebrow>
       <Reveal>
-        <p className="mt-6 max-w-[980px] font-serif text-[clamp(28px,3.6vw,40px)] leading-[1.25] tracking-[-0.015em] text-navy-900">
+        <p className="mt-6 max-w-[980px] font-serif text-[clamp(22px,2.4vw,28px)] leading-[1.4] tracking-[-0.015em] text-navy-900">
           <Rich text={about.statement} />
         </p>
       </Reveal>
@@ -31,7 +27,7 @@ export function AboutGrid() {
               width={portrait.width}
               height={portrait.height}
               sizes="240px"
-              className="media-mono aspect-square w-full max-w-[240px] object-cover"
+              className="aspect-square w-full max-w-[240px] object-cover"
             />
           ) : (
             <div
@@ -44,54 +40,45 @@ export function AboutGrid() {
           )}
         </div>
 
-        <div className="space-y-16 lg:col-span-9">
-          <section aria-labelledby="education-title">
-            <ColumnTitle>
-              <span id="education-title">Education</span>
-            </ColumnTitle>
-            <p className="mt-5 font-serif text-[24px] leading-[1.2] text-navy-900">{education.degree}</p>
-            <p className="mt-1 text-[15px] text-ink-muted">{education.university}</p>
-            <p className="tabular mt-1 font-mono text-[12px] text-ink-subtle">{education.year}</p>
-            <p className="mt-6 text-[13px] font-semibold text-ink">Modules</p>
-            <ul className="mt-2 grid gap-x-8 gap-y-1.5 md:grid-cols-2">
-              {education.modules.map((m) => (
-                <li key={m} className="flex gap-3 text-[15px] leading-[1.55] text-ink-muted">
+        <div className="space-y-12 lg:col-span-9">
+          <section aria-labelledby="education-title" className="grid gap-4 md:grid-cols-[140px_1fr] md:gap-8">
+            <h3 id="education-title" className="pt-1 font-mono text-[12px] uppercase tracking-[0.14em] text-ink-subtle">
+              Education
+            </h3>
+            <div>
+              <p className="font-serif text-[24px] leading-[1.2] text-navy-900">{education.degree}</p>
+              <p className="mt-1 text-[15px] text-ink-muted">
+                {education.university} · <span className="tabular font-mono text-[13px]">{education.year}</span>
+              </p>
+              <p className="mt-6 text-[13px] font-semibold text-ink">Key modules</p>
+              <ul className="mt-2 grid gap-x-8 gap-y-1.5 md:grid-cols-2">
+                {education.modules.map((m) => (
+                  <li key={m} className="flex gap-3 text-[15px] leading-[1.55] text-ink-muted">
+                    <Dash />
+                    {m}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="skills-title"
+            className="grid gap-4 border-t border-rule pt-12 md:grid-cols-[140px_1fr] md:gap-8"
+          >
+            <h3 id="skills-title" className="pt-1 font-mono text-[12px] uppercase tracking-[0.14em] text-ink-subtle">
+              Skills
+            </h3>
+            <ul className="space-y-4">
+              {skills.map((g) => (
+                <li key={g.label} className="flex gap-3 text-[15px] leading-[1.6] text-ink-muted">
                   <Dash />
-                  {m}
+                  <span>
+                    <strong className="font-semibold text-ink">{g.label}:</strong> {g.items.join("; ")}
+                  </span>
                 </li>
               ))}
             </ul>
-          </section>
-
-          <section aria-labelledby="skills-title">
-            <ColumnTitle>
-              <span id="skills-title">Skills</span>
-            </ColumnTitle>
-            <div className="mt-2 grid gap-x-12 md:grid-cols-2">
-              {skills.map((g) => (
-                <div key={g.label} className="border-b border-rule py-6">
-                  <h4 className="text-[15px] font-semibold text-ink">{g.label}</h4>
-                  <ul className="mt-3 space-y-1.5">
-                    {g.items.map((it) => {
-                      const name = typeof it === "string" ? it : it.name;
-                      const note = typeof it === "string" ? undefined : it.note;
-                      return (
-                        <li key={name} className="text-[14px] leading-[1.5] text-ink-muted">
-                          {note ? (
-                            <>
-                              <span className="font-medium text-ink">{name}</span>
-                              <span>: {note}</span>
-                            </>
-                          ) : (
-                            name
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </div>
           </section>
         </div>
       </div>

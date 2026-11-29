@@ -69,43 +69,34 @@ export const about = {
     university: "Queen Mary University of London",
     year: "Expected 2028",
     modules: [
-      "Experimental Design and Practice 1",
-      "Computational and Mathematical Modelling 1",
-      "Procedural Programming",
-      "Exploring Robotics Engineering",
-      "Experimental Design and Practice 2",
-      "Computational and Mathematical Modelling 2",
-      "Object-Oriented Programming",
       "Introduction to Robotics",
-      "Instrumentation and Measurements",
-      "Introduction to Artificial Intelligence",
-      "Introduction to Spacecraft Dynamics",
-      "Control System Analysis and Design",
-      "Robot Design and Mechatronics",
-      "Numerical Methods and Data Science in Engineering",
-      "Modelling and Control of Robotic Systems",
+      "Control 1 & 2",
       "Advanced Robotic Systems",
+      "Robot Design and Mechatronics",
       "Neural Networks and Deep Learning",
+      "Introduction to Artificial Intelligence",
+      "Instrumentation and Measurements",
+      "Numerical Methods and Data Science in Engineering",
+      "Object-Oriented Programming",
     ],
   },
   /**
-   * Skills, in groups. An item is either a plain string, or
-   * { name, note } to show a short muted note after the name.
+   * Skills, in groups. Items are joined with "; " on the site.
    */
   skills: [
     {
       label: "Languages",
       items: [
-        { name: "Python", note: "CV, ML, RL, RAG and robotics work" },
-        { name: "C++", note: "lock-free benchmark suite" },
-        { name: "Go", note: "Raft key-value store, smart mirror backend" },
-        { name: "TypeScript / React", note: "smart mirror frontend" },
-        { name: "JavaScript / Google Apps Script", note: "lesson slide generator" },
-        { name: "SQL (PostgreSQL)", note: "smart mirror" },
-        { name: "GraphQL", note: "smart mirror API and subscriptions" },
-        { name: "C#", note: "Unity racing optimisation" },
-        { name: "C / Arduino", note: "obstacle course robot, robot arm" },
-        { name: "MATLAB & Simulink", note: "robot arm control, EMS627 kinematics" },
+        "Python (CV, ML, RL, RAG and robotics work)",
+        "C++ (lock-free benchmark suite)",
+        "Go (Raft key-value store, smart mirror backend)",
+        "TypeScript / React (smart mirror frontend)",
+        "JavaScript / Google Apps Script (lesson slide generator)",
+        "SQL (PostgreSQL) (smart mirror)",
+        "GraphQL (smart mirror API and subscriptions)",
+        "C# (Unity racing optimisation)",
+        "C / Arduino (obstacle course robot, robot arm)",
+        "MATLAB & Simulink (robot arm control, EMS627 kinematics)",
       ],
     },
     {
@@ -151,7 +142,7 @@ export const about = {
         "Mechanical design: hydraulic/microfluidic mechanisms, pneumatics sizing",
       ],
     },
-  ] as { label: string; items: (string | { name: string; note?: string })[] }[],
+  ] as { label: string; items: string[] }[],
 };
 
 export const contact = {
