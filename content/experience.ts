@@ -58,8 +58,7 @@ export const experience: Experience[] = [
   {
     role: "Head of AI R&D",
     org: "QMUL AI research lab",
-    start: "[TODO start]",
-    end: "[TODO end]", // "YYYY-MM", or delete this line for "Present"
+    start: "2026-06",
     location: "London",
     keyFigure: { value: "40+", label: "researchers overseen" },
     bullets: [
