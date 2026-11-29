@@ -74,7 +74,7 @@ export function AboutGrid() {
                 <li key={g.label} className="flex gap-3 text-[15px] leading-[1.6] text-ink-muted">
                   <Dash />
                   <span>
-                    <strong className="font-semibold text-ink">{g.label}:</strong> {g.items.join("; ")}
+                    <strong className="font-semibold text-ink">{g.label}:</strong> {g.items.join(", ")}
                   </span>
                 </li>
               ))}
