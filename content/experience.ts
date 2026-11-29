@@ -25,6 +25,8 @@ export type Experience = {
   keyFigure?: { value: string; label: string };
   bullets: string[];
   relatedProject?: string; // project slug
+  /** Optional labelled list shown under the bullets, e.g. research projects led. */
+  research?: { title: string; items: string[] };
   group: "roles" | "leadership";
 };
 
@@ -54,7 +56,7 @@ export const experience: Experience[] = [
     group: "roles",
   },
   {
-    role: "Director of AI R&D",
+    role: "Head of AI R&D",
     org: "QMUL AI research lab",
     start: "[TODO start]",
     end: "[TODO end]", // "YYYY-MM", or delete this line for "Present"
@@ -64,6 +66,16 @@ export const experience: Experience[] = [
       "[TODO outcomes, e.g. projects shipped, papers]",
       "Proposed a QMUL Undergraduate Research Lab with PhD/postdoc mentorship.",
     ],
+    research: {
+      title: "Research projects led, 2026–27",
+      items: [
+        "Credit default and stress testing",
+        "LLM assistant for risk reports",
+        "Medical robotics: ARThA, DHARMia, CAMA4BCI",
+        "Thermal-mapping snake robot",
+        "Backpack vine robot",
+      ],
+    },
     group: "roles",
   },
   {
@@ -76,18 +88,6 @@ export const experience: Experience[] = [
     bullets: ["[TODO, e.g. cross-university project-tracking database]"],
     group: "leadership",
   },
-  /*
-   * Only include this role while you are still tutoring: uncomment it and
-   * fill in the dates.
-   *
-   * {
-   *   role: "Maths Tutor",
-   *   org: "Will&White",
-   *   start: "[TODO start]",
-   *   bullets: ["Tutoring GCSE, A-Level Maths and Further Maths."],
-   *   group: "roles",
-   * },
-   */
 ];
 
 /* ---- Helpers (no need to edit) ---- */

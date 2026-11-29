@@ -79,6 +79,20 @@ export function PositionPanel({ entry }: { entry: PublicExperience }) {
         </ul>
       </div>
 
+      {entry.research && (
+        <div className="mt-7 border-t border-rule pt-5">
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">{entry.research.title}</h4>
+          <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+            {entry.research.items.map((r) => (
+              <li key={r} className="flex gap-3 text-[15px] leading-[1.55] text-ink-muted">
+                <Dash />
+                <span>{r}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {entry.relatedProject && (
         <div className="mt-7 border-t border-rule pt-5">
           <ArrowLink href={`/work/${entry.relatedProject}/`}>Related project</ArrowLink>

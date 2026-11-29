@@ -106,8 +106,7 @@ Entries whose start date is still a `[TODO]` are listed first, in the order writ
 
 - `keyFigure: { value: "40+", label: "researchers overseen" }` shows the large serif figure.
 - `relatedProject: "adaptive-quadruped-foot"` adds a "Related project →" link.
-- The Maths Tutor (Will&White) entry is commented out at the bottom of the file. Uncomment it
-  while you're tutoring.
+- `research: { title, items }` shows a labelled list under the bullets (used for the research projects under Head of AI R&D).
 
 ### Revealing a stealth role
 

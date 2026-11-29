@@ -44,7 +44,7 @@ export type GlanceItem = { label: string; value: string; href?: string };
 
 export const atAGlance: GlanceItem[] = [
   { label: "Studying", value: "MEng Robotics Engineering, QMUL · 2028" },
-  { label: "Leading", value: "Director of AI R&D · 40+ researchers" },
+  { label: "Leading", value: "Head of AI R&D · 40+ researchers" },
   { label: "Board", value: "London Initiative for Collegiate AI" },
   {
     label: "Currently",
@@ -148,7 +148,7 @@ export const about = {
 };
 
 export const contact = {
-  email: "g.sorial@se24.qmul.ac.uk",
+  email: "sorial.george5@gmail.com",
   github: "https://github.com/George-Sorial",
   /** Full URL, e.g. "https://www.linkedin.com/in/your-handle". */
   linkedin: "https://www.linkedin.com/in/george-sorial/",
