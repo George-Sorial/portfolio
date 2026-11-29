@@ -4,10 +4,22 @@ import { Media } from "./Media";
 import { Rich } from "./Todo";
 import { Pill, Tags } from "./ui";
 
-export function ProjectCard({ project, headingLevel = "h3" }: { project: Project; headingLevel?: "h2" | "h3" }) {
+export function ProjectCard({
+  project,
+  headingLevel = "h3",
+  featuredCard = false,
+}: {
+  project: Project;
+  headingLevel?: "h2" | "h3";
+  /** The featured project shown as a plain card while a filter is active. */
+  featuredCard?: boolean;
+}) {
   const H = headingLevel;
   return (
-    <article data-category={project.category} className="group relative border-t border-navy-900 pt-5">
+    <article
+      data-category={project.category}
+      data-featured-card={featuredCard || undefined}
+      className="group relative border-t border-navy-900 pt-5">
       {project.media && (
         <Media media={project.media} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
       )}

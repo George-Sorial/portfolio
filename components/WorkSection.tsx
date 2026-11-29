@@ -19,6 +19,7 @@ export function WorkSection() {
           </Reveal>
         }
       >
+        <ProjectCard key={featured.slug} project={featured} featuredCard />
         {grid.map((p) => (
           <ProjectCard key={p.slug} project={p} />
         ))}

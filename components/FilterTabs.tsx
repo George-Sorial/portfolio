@@ -19,7 +19,7 @@ function readFilter(): Filter {
 }
 
 /**
- * Filter tabs + grid. The cards are server-rendered children; filtering only
+ * Filter tabs + grid. With "All" the featured project is the large block; with a filter it becomes an ordinary card in the grid. The cards are server-rendered children; filtering only
  * sets `data-filter` on the panel and CSS hides the other category, so the
  * full grid is in the static HTML. The choice is mirrored to ?filter=… without
  * a navigation, and restored on load / back-forward.
@@ -99,14 +99,14 @@ export function FilterableWork({
         </div>
       </div>
 
-      <div className="mt-12">{featured}</div>
+      {filter === "all" && <div className="mt-12">{featured}</div>}
 
       <div
         id="project-grid"
         role="tabpanel"
         aria-labelledby={`tab-${filter}`}
         data-filter={filter}
-        className="mt-16 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3"
+        className={cn("grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3", filter === "all" ? "mt-16" : "mt-12")}
       >
         {children}
       </div>

@@ -201,6 +201,7 @@ p {
 /* ==========================================================================
    Project filter (driven by data attributes so cards stay server-rendered)
    ========================================================================== */
+[data-filter="all"] > [data-featured-card],
 [data-filter="software"] > [data-category="hardware"],
 [data-filter="hardware"] > [data-category="software"] {
   display: none;

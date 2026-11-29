@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Project } from "@/content/projects";
-import { KeyFigures } from "./KeyFigures";
 import { Media } from "./Media";
 import { Rich } from "./Todo";
 import { ArrowLink, Dash, Pill } from "./ui";
@@ -33,8 +32,6 @@ export function FeaturedProject({ project }: { project: Project }) {
         <p className="mt-4 text-[16px] leading-[1.65] text-ink-muted">
           <Rich text={project.summary} />
         </p>
-
-        {project.keyFigures && <KeyFigures figures={project.keyFigures} className="mt-8" />}
 
         {project.role && (
           <div className="mt-8">
