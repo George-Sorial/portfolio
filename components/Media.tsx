@@ -26,15 +26,21 @@ export function Media({
 }) {
   const contain = media.type === "image" && media.fit === "contain";
   const frame = cn(
-    "relative w-full overflow-hidden bg-navy-900",
+    "relative mx-auto w-full overflow-hidden bg-navy-900",
     !natural && "aspect-[16/10]",
     className,
   );
-  const frameStyle = natural ? { aspectRatio: `${media.width} / ${media.height}` } : undefined;
+  // Natural mode never upscales past 2x, so small source files stay reasonably sharp.
+  const frameStyle = natural
+    ? { aspectRatio: `${media.width} / ${media.height}`, maxWidth: media.width * 2 }
+    : undefined;
   const fill = cn("h-full w-full", contain && !natural ? "object-contain" : "object-cover", mono && "media-mono");
 
+  // In natural mode a navy bar spans the page so a size-capped image sits centred, not stranded left.
+  const wrap = (el: React.ReactElement) => (natural ? <div className="bg-navy-900">{el}</div> : el);
+
   if (media.type === "video") {
-    return (
+    return wrap(
       <div className={frame} style={frameStyle}>
         <video
           className={fill}
@@ -53,7 +59,7 @@ export function Media({
     );
   }
 
-  return (
+  return wrap(
     <div className={frame} style={frameStyle}>
       <Image
         src={asset(media.src)}

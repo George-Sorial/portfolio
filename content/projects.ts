@@ -213,10 +213,9 @@ export const projects: Project[] = [
     media: {
       type: "image",
       src: "/images/projects/vla-manipulation-from-demonstrations.webp",
-      alt: "Three panels: my webcam demo, a naive replay and an anchored replay on a simulated Franka Panda at a white table.",
-      width: 808,
-      height: 180,
-      fit: "contain",
+      alt: "A simulated Franka Panda arm picking up a cube from a white table, replaying a demonstration with anchoring.",
+      width: 320,
+      height: 240,
     },
     keyFigures: [
       { label: "Anchored replay", value: "60/60" },
