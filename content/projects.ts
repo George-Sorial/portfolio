@@ -356,6 +356,191 @@ export const projects: Project[] = [
   },
 
   {
+    slug: "kuka-3d-effector-tracking",
+    title: "3D end-effector RL tracking",
+    category: "software",
+    domain: "Robotics",
+    year: "2026",
+    status: "Completed",
+    description:
+      "A PPO controller that tracks a moving 3D target with a 7-DOF Kuka IIWA arm to a 0.64 cm RMSE under sensor noise.",
+    summary:
+      "A reinforcement-learning controller for a simulated 7-DOF Kuka IIWA that tracks a dynamic figure-eight trajectory in 3D under explicit sensor noise, trained with PPO against a six-term reward and an action-smoothing filter. It tracks to sub-centimetre accuracy (0.64 cm RMSE) with 1.34% excess path travelled.",
+    tags: ["PPO", "PyBullet", "Gymnasium", "PyTorch"],
+    media: {
+      type: "image",
+      src: "/images/projects/humanoid-effector-tracking.webp",
+      alt: "A simulated Kuka IIWA arm tracking a moving target along a figure-eight path.",
+      width: 640,
+      height: 388,
+      poster: "/images/projects/humanoid-effector-tracking-poster.webp",
+    },
+    facts: {
+      role: "Sole author",
+      team: "Individual challenge submission",
+      stack: ["Python", "PyBullet", "MuJoCo", "Stable-Baselines3 (PPO)", "Gymnasium"],
+    },
+    caseStudy: {
+      problem: [
+        "Build a controller that keeps a robot arm's end-effector on a moving 3D target with high precision and smooth motion, while the sensor readings are noisy. Precision and smoothness normally trade off: pushing the joints hard to cut error makes the motion jittery.",
+      ],
+      approach: [
+        "The observation is a 26-dimensional vector: joint positions and velocities, the end-effector position, the target position, the tracking-error vector and a lookahead target at a short horizon, all passed through an exponential moving-average filter to attenuate sensor noise. The policy outputs seven normalised joint actions, smoothed by a second low-pass filter (alpha 0.35) before they reach the motors.",
+        "The reward has six terms: an adaptive Gaussian precision bonus whose tolerance widens with joint effort, linear and quadratic error penalties, an action-jerk cost, an effort cost and a heavily weighted jitter penalty. Targets follow a randomised 3D figure-eight, so the policy cannot overfit one path.",
+        "I built the controller in three steps: a baseline, a plain PPO policy, then the final policy with an observation filter and a lookahead horizon that lets it anticipate path changes and pre-compensate for latency. A 2D MuJoCo prototype came first.",
+      ],
+      results: {
+        figures: [
+          { label: "RMSE", value: "0.64 cm" },
+          { label: "P95 error", value: "1.02 cm" },
+          { label: "Mean error", value: "0.59 cm" },
+          { label: "Excess path", value: "1.34%" },
+        ],
+        text: [
+          "The final lookahead policy reaches a 0.64 cm RMSE with 95% of steps under about 1.02 cm of error, against 0.85 cm RMSE for the plain PPO policy (a 24.7% reduction) and 1.15 cm for the baseline. Maximum error fell from 1.73 cm to 1.11 cm.",
+          "The end-effector travels only 1.34% further than the ideal target path (0.753 m against 0.743 m), so the jitter penalty removed the micro-oscillations that precision rewards alone tend to cause.",
+        ],
+      },
+      next: ["[TODO: what you would do next]"],
+    },
+    links: { github: "https://github.com/George-Sorial/humanoid-effector-tracking-challenge" },
+  },
+  {
+    slug: "research-lab-copilot",
+    title: "Research Lab Copilot: agentic RAG assistant",
+    category: "software",
+    domain: "AI systems",
+    year: "2026",
+    status: "In progress",
+    description:
+      "A tool-calling research assistant for a 40+ researcher AI lab, with hybrid retrieval, reranking and checked citations.",
+    summary:
+      "An assistant for an AI research lab of 40+ researchers. A researcher asks in plain language what related work exists or which partner datasets could help, and a multi-step, tool-calling agent answers from a paper corpus and a catalogue of cross-institution datasets, with citations checked against what it actually retrieved. It runs on open-weights models with no paid API.",
+    tags: ["RAG", "LLM agents", "LoRA", "Vector search"],
+    media: img(
+      "research-lab-copilot",
+      "Placeholder diagram of a chat exchange citing retrieved papers.",
+    ),
+    facts: {
+      role: "Design and implementation",
+      team: "Individual project",
+      stack: ["Python", "FastAPI", "Streamlit", "SQLite", "llama.cpp", "PEFT / LoRA"],
+    },
+    caseStudy: {
+      problem: [
+        "Researchers in a large lab need to find related work and partner datasets quickly, and a plain search box does not handle questions like which partner datasets could be used for a given project, and how to get access.",
+      ],
+      approach: [
+        "An agent loop sees five tool schemas (search papers, search datasets, get paper details, compare papers, check dataset availability), emits validated tool calls, and answers from what the tools return. Session state and retrieved context live in SQLite.",
+        "Retrieval is hybrid: BM25 and dense search combined with reciprocal rank fusion, then a cross-encoder reranker. Every arXiv or dataset citation in an answer is checked: does the id exist, and did a tool return it in this session? Anything else is flagged as unsupported.",
+        "A domain embedding model is fine-tuned with contrastive learning and hard negatives, and a LoRA-tuned classifier triages papers into research pillars. Heavy work runs in Kaggle notebooks on a free GPU, and the chat app runs on a CPU-only laptop.",
+      ],
+      results: {
+        figures: [
+          { label: "Title queries, BM25 Recall@1", value: "0.958" },
+          { label: "Paraphrase queries, BM25 Recall@1", value: "0.843" },
+          { label: "Triage macro-F1, held-out", value: "0.746" },
+        ],
+        text: [
+          "Measured so far: BM25 retrieval over a 2,795-paper development corpus, and a TF-IDF plus logistic-regression triage baseline on 200 held-out papers. Results that need pretrained weights or a GPU (dense and reranked retrieval, the fine-tuning gain, the LoRA classifier and the Qwen-based agent) are not measured yet.",
+          "Caveats: the partner dataset catalogue is synthetic, and title-to-abstract retrieval is too easy to separate systems, so the paraphrase set is the more informative number.",
+        ],
+      },
+      next: [
+        "Run the Kaggle notebooks to measure dense, hybrid and reranked retrieval, the fine-tuned embedder, the LoRA classifier and the agent.",
+        "Judge the systems on real researcher queries instead of model-written ones.",
+      ],
+    },
+    links: { github: "https://github.com/George-Sorial/Research-Lab-Copilot" },
+  },
+  {
+    slug: "lesson-slide-generator",
+    title: "AI-powered lesson slide generator",
+    category: "software",
+    domain: "Automation",
+    year: "2026",
+    status: "Completed",
+    description:
+      "A Google Sheets-driven pipeline that turns a student list into tailored lesson decks, cutting prep from 30 minutes to under one.",
+    summary:
+      "A Google Apps Script pipeline that reads a sheet of students, asks the Perplexity Sonar API for a lesson tailored to each student's exam board and target grade, and builds a Google Slides deck for every row. It cut lesson preparation from about 30 minutes to under one.",
+    tags: ["Apps Script", "JavaScript", "Perplexity API"],
+    media: img(
+      "lesson-slide-generator",
+      "Placeholder diagram of a spreadsheet feeding generated slide decks.",
+    ),
+    facts: {
+      role: "Design and implementation",
+      team: "Individual project",
+      stack: ["Google Apps Script", "JavaScript", "Perplexity Sonar API", "Google Sheets and Slides APIs"],
+    },
+    caseStudy: {
+      problem: [
+        "Building a lesson deck by hand for each student took about 30 minutes, and it had to match the student's exam board and predicted grade.",
+      ],
+      approach: [
+        "The script grew over three versions. The prototype generated a three-part lesson into hard-coded text boxes. The second moved to a 60-minute lesson plan in seven pedagogical sections (learning objectives, definition, teacher modelling, guided practice, independent practice, challenge and plenary) written into a pre-styled template slide.",
+        "The final version reads rows from a Google Sheet (name, year, subject, predicted grade, exam board), injects the grade and board into the prompt so difficulty and terminology match, and generates a deck for every student in one batch run through the Sonar API and the Slides API.",
+      ],
+      results: {
+        figures: [
+          { label: "Prep time per lesson", value: "<1 min" },
+          { label: "Before", value: "30 min" },
+          { label: "Students", value: "50+" },
+        ],
+        text: [
+          "Lesson preparation fell from about 30 minutes to under one minute per lesson, and the batch pipeline produced decks for 50+ students without any manual slide authoring.",
+        ],
+      },
+      next: ["[TODO: what you would do next]"],
+    },
+    links: { github: "https://github.com/George-Sorial/tutor-tools" },
+  },
+  {
+    slug: "autonomous-obstacle-course-robot",
+    title: "Autonomous obstacle course robot",
+    category: "hardware",
+    domain: "Robotics",
+    year: "2025",
+    status: "Completed",
+    description:
+      "An Arduino robot that follows a line, wall-follows around obstacles and rejoins its path. First place in line-following accuracy.",
+    summary:
+      "An Arduino robot that combines closed-loop line following with ultrasonic wall following, in the style of the Bug-2 navigation algorithm: it follows its path, traces an obstacle's boundary when blocked, and resumes the path once clear. I led a team of six, and we placed first for line-following accuracy.",
+    tags: ["Arduino", "PID", "UART", "Path planning"],
+    media: img(
+      "autonomous-obstacle-course",
+      "Placeholder diagram of a robot following a line around an obstacle.",
+    ),
+    facts: {
+      role: "Team lead",
+      team: "Team of 6",
+      stack: ["Arduino", "PID control", "Ultrasonic and IR sensing", "UART"],
+    },
+    caseStudy: {
+      problem: [
+        "Complete a dynamic obstacle course by following a line, avoiding obstacles that block it, and returning to the line, with the fastest and most accurate run.",
+      ],
+      approach: [
+        "The robot is a finite state machine with two modes. In line-following mode, a five-channel infrared array feeds a closed-loop controller, using forward and inverse kinematics and tuned PWM drive signals, to keep the robot centred on the line, which acts as the Bug-2 m-line.",
+        "When an ultrasonic sensor on a servo sees an obstacle closer than 12 cm, or the line is lost, it switches to wall following: it sweeps the servo to three angles and holds about 12 cm from the right-hand wall. Once the array sees the line again it leaves the wall and resumes line following. Five sensors on a solid black line mark the goal.",
+      ],
+      results: {
+        figures: [
+          { label: "Tracking error", value: "-83%" },
+          { label: "Precision at speed", value: "+78%" },
+          { label: "Line-following accuracy", value: "87%" },
+          { label: "Course time", value: "23.4 s" },
+        ],
+        text: [
+          "The hybrid navigation system cut trajectory tracking errors by 83% across the course, and the closed-loop controller improved tracking precision by 78% during high-speed manoeuvres. Our team of six placed first for line-following accuracy (87%) and speed, completing the course in 23.4 seconds.",
+        ],
+      },
+      next: ["[TODO: what you would do next]"],
+    },
+    links: { github: "https://github.com/George-Sorial/autonomous-obstacle-course-robot" },
+  },
+  {
     slug: "openmanipulator-x-kinematics",
     title: "OpenMANIPULATOR-X kinematics (PoE) & TurtleBot3 control",
     category: "software",

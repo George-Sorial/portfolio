@@ -3,8 +3,9 @@
  * Generates the abstract placeholder diagrams in public/images/projects/.
  * They are stand-ins only: replace each with a real photo or render
  * (see README → Adding images). Run: node scripts/generate-placeholders.mjs
+ * Existing files are never overwritten, so real images are safe.
  */
-import { mkdir } from "node:fs/promises";
+import { mkdir, access } from "node:fs/promises";
 import sharp from "sharp";
 
 const W = 1600;
@@ -138,13 +139,54 @@ const motifs = {
     s += `<rect x="1150" y="470" width="200" height="110" fill="${C.panel}" stroke="${C.sky}" stroke-width="2"/>`;
     return s;
   },
+  "research-lab-copilot": () => {
+    let s = "";
+    const bubble = (x, y, w, h, col, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${col}" stroke-width="3"/>`;
+    s += bubble(240, 200, 520, 90, C.sky, C.panel) + bubble(840, 330, 520, 130, C.gold, C.panel);
+    for (let i = 0; i < 3; i++) s += `<line x1="270" y1="${232 + i * 22}" x2="${700 - i * 90}" y2="${232 + i * 22}" stroke="${C.stone}" stroke-width="4" opacity="0.7"/>`;
+    for (let i = 0; i < 4; i++) s += `<line x1="870" y1="${362 + i * 22}" x2="${1300 - i * 70}" y2="${362 + i * 22}" stroke="${C.stone}" stroke-width="4" opacity="0.7"/>`;
+    for (let i = 0; i < 5; i++) {
+      const x = 300 + i * 200;
+      s += `<rect x="${x}" y="620" width="150" height="190" fill="${C.panel}" stroke="${C.line}" stroke-width="2"/><rect x="${x + 18}" y="640" width="114" height="8" fill="${i === 1 || i === 3 ? C.gold : C.sky}"/>`;
+      for (let k = 0; k < 5; k++) s += `<line x1="${x + 18}" y1="${672 + k * 22}" x2="${x + 132 - (k % 2) * 30}" y2="${672 + k * 22}" stroke="${C.line}" stroke-width="3"/>`;
+      if (i === 1 || i === 3) s += `<path d="M${x + 75} 620 C ${x + 75} 520, ${i === 1 ? 700 : 1000} 480, ${i === 1 ? 700 : 1000} 462" fill="none" stroke="${C.gold}" stroke-width="2.5" stroke-dasharray="8 8"/>`;
+    }
+    return s;
+  },
+  "humanoid-effector-tracking": () => "",
+  "lesson-slide-generator": () => {
+    let s = `<rect x="200" y="220" width="560" height="400" fill="${C.panel}" stroke="${C.sky}" stroke-width="3"/>`;
+    for (let r = 0; r < 6; r++) s += `<line x1="200" y1="${280 + r * 56}" x2="760" y2="${280 + r * 56}" stroke="${C.line}" stroke-width="2"/>`;
+    for (let c = 1; c < 4; c++) s += `<line x1="${200 + c * 140}" y1="220" x2="${200 + c * 140}" y2="620" stroke="${C.line}" stroke-width="2"/>`;
+    s += `<rect x="200" y="220" width="560" height="60" fill="${C.line}"/>`;
+    s += `<path d="M780 420 H 880" stroke="${C.gold}" stroke-width="5"/><polygon points="880,420 856,406 856,434" fill="${C.gold}"/>`;
+    for (let i = 0; i < 3; i++) {
+      const x = 900 + i * 60, y = 300 + i * 50;
+      s += `<rect x="${x}" y="${y}" width="360" height="230" fill="${C.navy}" stroke="${C.stone}" stroke-width="3"/><rect x="${x + 30}" y="${y + 36}" width="160" height="14" fill="${C.gold}"/>`;
+      for (let k = 0; k < 4; k++) s += `<line x1="${x + 30}" y1="${y + 84 + k * 28}" x2="${x + 320 - (k % 2) * 60}" y2="${y + 84 + k * 28}" stroke="${C.sky}" stroke-width="4"/>`;
+    }
+    return s;
+  },
+  "autonomous-obstacle-course": () => {
+    let d = "M120 780 C 400 780, 500 560, 760 560 S 1100 320, 1480 320";
+    let s = `<path d="${d}" fill="none" stroke="${C.stone}" stroke-width="16" opacity="0.9"/>`;
+    s += `<path d="M700 600 C 760 440, 900 420, 980 500" fill="none" stroke="${C.gold}" stroke-width="5" stroke-dasharray="12 10"/>`;
+    s += `<rect x="760" y="500" width="120" height="120" fill="${C.panel}" stroke="${C.sky}" stroke-width="4"/>`;
+    s += `<rect x="1180" y="380" width="100" height="100" fill="${C.panel}" stroke="${C.sky}" stroke-width="4"/>`;
+    s += `<g transform="translate(440 700) rotate(-25)"><rect x="-60" y="-36" width="120" height="72" fill="${C.navy}" stroke="${C.gold}" stroke-width="5"/><circle cx="62" cy="0" r="12" fill="${C.sky}"/></g>`;
+    s += `<g stroke="${C.sky}" stroke-width="2" opacity="0.6"><line x1="440" y1="700" x2="620" y2="560"/><line x1="440" y1="700" x2="660" y2="640"/><line x1="440" y1="700" x2="560" y2="500"/></g>`;
+    s += `<rect x="1400" y="260" width="120" height="120" fill="none" stroke="${C.gold}" stroke-width="5" stroke-dasharray="6 8"/>`;
+    return s;
+  },
 };
 
 await mkdir("public/images/projects", { recursive: true });
 for (const [slug, draw] of Object.entries(motifs)) {
+  const out = `public/images/projects/${slug}.webp`;
+  if (await access(out).then(() => true, () => false)) continue;
+  if (slug === "humanoid-effector-tracking") continue; // real frame, see README
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
     <rect width="${W}" height="${H}" fill="${C.navy}"/>${grid()}${draw()}${label(slug)}</svg>`;
-  const out = `public/images/projects/${slug}.webp`;
   const info = await sharp(Buffer.from(svg)).webp({ quality: 78, effort: 6 }).toFile(out);
   console.log(out, `${info.width}×${info.height}`, `${(info.size / 1024).toFixed(0)} KB`);
 }
