@@ -40,19 +40,22 @@ export const experience: Experience[] = [
    * Until then leave `org` / `orgUrl` empty: this file is public on GitHub.
    */
   {
-    role: "[TODO role]",
+    role: "Machine Learning Engineer, Computer Vision (Contract)",
     org: "",
     orgUrl: "",
     stealth: true,
-    sector: "[TODO, e.g. Robotics · London]",
+    sector: "Computer vision",
     start: "[TODO start]",
     end: "[TODO end]", // "YYYY-MM", or delete this line for "Present"
     bullets: [
-      "[TODO outcome 1 — describe the work, not the company]",
-      "[TODO outcome 2]",
-      "[TODO outcome 3, optional]",
+      "Owned an object-detection system end to end, from training and experiment tracking to a containerised, monitored inference service.",
+      "Fine-tuned a YOLOv8 detector on 8,000 images across 6 classes, tracking 25+ runs in Weights & Biases and lifting mAP50-95 from 0.31 to 0.38 after fixing label errors and tuning augmentation and image size.",
+      "Exported the model to ONNX and cut batch-1 GPU latency from 12 ms to 6 ms on an RTX 4060 with under 0.5 points of mAP loss; tested INT8 on CPU and rejected it after a 2.5-point accuracy drop.",
+      "Served the model through a FastAPI image-upload endpoint returning bounding boxes as JSON, containerised with Docker and GPU passthrough for reproducible deployment.",
+      "Added a GitHub Actions regression test that blocks any deploy if mAP on a fixed test set drops, plus logging of latency and prediction distributions to catch drift.",
+      "Diagnosed small objects (under 32×32 px) as the main failure mode through error analysis, then raised input size from 640 to 960 px, improving mAP on that subset from 0.18 to 0.21 at a cost of 4 ms.",
     ],
-    // keyFigure: { value: "[TODO]", label: "[TODO]" },
+    keyFigure: { value: "2×", label: "faster GPU inference" },
     group: "roles",
   },
   {
