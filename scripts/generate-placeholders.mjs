@@ -69,18 +69,6 @@ const motifs = {
     s += `<polygon points="1300,215 1300,295 1370,255" fill="${C.sky}"/>`;
     return s;
   },
-  "rl-on-real-hardware": () => {
-    let s = "";
-    s += `<rect x="220" y="300" width="360" height="200" fill="${C.panel}" stroke="${C.sky}" stroke-width="3"/>`;
-    s += `<rect x="1020" y="300" width="360" height="200" fill="${C.panel}" stroke="${C.sky}" stroke-width="3"/>`;
-    s += `<path d="M580 360 H1020" stroke="${C.gold}" stroke-width="4"/><polygon points="1020,360 1000,348 1000,372" fill="${C.gold}"/>`;
-    s += `<path d="M1020 440 H580" stroke="${C.stone}" stroke-width="4"/><polygon points="580,440 600,428 600,452" fill="${C.stone}"/>`;
-    let d = "M220 820";
-    for (let x = 0; x <= 1160; x += 20) d += ` L${220 + x} ${(820 - 220 * (1 - Math.exp(-x / 320)) + Math.sin(x / 17) * 12 * Math.exp(-x / 500)).toFixed(1)}`;
-    s += `<path d="${d}" fill="none" stroke="${C.sky}" stroke-width="3"/>`;
-    s += `<line x1="220" y1="840" x2="1380" y2="840" stroke="${C.line}" stroke-width="2"/>`;
-    return s;
-  },
   "raft-key-value-store": () => {
     let s = "";
     const nodes = Array.from({ length: 5 }, (_, i) => {
