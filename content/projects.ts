@@ -584,30 +584,6 @@ export const projects: Project[] = [
     },
     links: {},
   },
-  {
-    slug: "ros2-gazebo-simulation",
-    title: "ROS 2 + Gazebo Harmonic simulation",
-    category: "software",
-    domain: "Simulation",
-    year: "[TODO year]",
-    status: "[TODO status]",
-    description: "Robot simulation with ROS 2 and Gazebo Harmonic.",
-    summary: "Robot simulation with ROS 2 and Gazebo Harmonic. [TODO: details]",
-    tags: ["ROS 2", "Gazebo"],
-    media: img("ros2-gazebo-simulation", "Placeholder diagram of a mobile robot in a simulated grid world."),
-    facts: {
-      role: "[TODO: your role in the group]",
-      team: "[TODO: group size]",
-      stack: ["ROS 2", "Gazebo Harmonic"],
-    },
-    caseStudy: {
-      problem: ["[TODO]"],
-      approach: ["[TODO]"],
-      results: { text: ["[TODO]"] },
-      next: ["[TODO]"],
-    },
-    links: {},
-  },
 ];
 
 /* ---- Helpers (no need to edit) ---- */

@@ -110,23 +110,6 @@ const motifs = {
     s += `<path d="M1180 600 l40 40 M1220 560 l40 40" stroke="${C.gold}" stroke-width="6"/>`;
     return s;
   },
-  "ros2-gazebo-simulation": () => {
-    let s = "";
-    for (let i = -10; i <= 10; i++) s += `<line x1="${800 + i * 40}" y1="380" x2="${800 + i * 140}" y2="${H}" stroke="${C.sky}" stroke-width="1.5" opacity="0.6"/>`;
-    for (let k = 0; k < 8; k++) {
-      const y = 380 + Math.pow(k / 8, 1.6) * 620;
-      s += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${C.sky}" stroke-width="1.5" opacity="0.6"/>`;
-    }
-    const rx = 800, ry = 640;
-    for (let i = 0; i < 36; i++) {
-      const a = (i / 36) * 2 * Math.PI;
-      s += `<line x1="${rx}" y1="${ry}" x2="${rx + Math.cos(a) * 260}" y2="${ry + Math.sin(a) * 120}" stroke="${C.gold}" stroke-width="1.5" opacity="0.7"/>`;
-    }
-    s += `<ellipse cx="${rx}" cy="${ry}" rx="70" ry="34" fill="${C.panel}" stroke="${C.stone}" stroke-width="4"/>`;
-    s += `<rect x="300" y="440" width="140" height="160" fill="${C.panel}" stroke="${C.sky}" stroke-width="2"/>`;
-    s += `<rect x="1150" y="470" width="200" height="110" fill="${C.panel}" stroke="${C.sky}" stroke-width="2"/>`;
-    return s;
-  },
   "research-lab-copilot": () => {
     let s = "";
     const bubble = (x, y, w, h, col, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${col}" stroke-width="3"/>`;
