@@ -45,8 +45,8 @@ export const experience: Experience[] = [
     orgUrl: "",
     stealth: true,
     sector: "Computer vision",
-    start: "[TODO start]",
-    end: "[TODO end]", // "YYYY-MM", or delete this line for "Present"
+    start: "2026-08",
+    end: "2026-12",
     bullets: [
       "Owned an object-detection system end to end, from training and experiment tracking to a containerised, monitored inference service.",
       "Fine-tuned a YOLOv8 detector on 8,000 images across 6 classes, tracking 25+ runs in Weights & Biases and lifting mAP50-95 from 0.31 to 0.38 after fixing label errors and tuning augmentation and image size.",

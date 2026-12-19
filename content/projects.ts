@@ -300,12 +300,12 @@ export const projects: Project[] = [
       "Placeholder diagram of five Raft nodes with one leader replicating a log.",
     ),
     facts: {
-      role: "[TODO]",
-      team: "[TODO]",
+      role: "[TODO: your role, e.g. Sole developer]",
+      team: "[TODO: team, e.g. Individual project]",
       stack: ["Go", "Raft", "Write-ahead logging", "Porcupine"],
     },
     caseStudy: {
-      problem: ["[TODO]"],
+      problem: ["[TODO: the problem this project set out to solve]"],
       approach: [
         "Implemented Raft leader election and log replication from the paper spec, with a persistent log, an RPC layer, client redirection and crash/rejoin.",
         "The log is a write-ahead log protected by CRC32 checksums.",
@@ -325,7 +325,7 @@ export const projects: Project[] = [
           "Scaling from 3 to 5 nodes cost 24% of write throughput (9.4k to 7.1k ops/s, p99 12 ms).",
         ],
       },
-      next: ["[TODO]"],
+      next: ["[TODO: what you would do next]"],
     },
     links: {},
   },
@@ -346,12 +346,12 @@ export const projects: Project[] = [
       "Placeholder diagram of a ring buffer with producer and consumer indices.",
     ),
     facts: {
-      role: "[TODO]",
-      team: "[TODO]",
+      role: "[TODO: your role, e.g. Sole developer]",
+      team: "[TODO: team, e.g. Individual project]",
       stack: ["C++", "CMake", "Atomics", "perf c2c", "ThreadSanitizer"],
     },
     caseStudy: {
-      problem: ["[TODO]"],
+      problem: ["[TODO: the problem this project set out to solve]"],
       approach: [
         "A mutex-guarded bounded queue is the baseline. It is replaced by a lock-free single-producer / single-consumer ring buffer built on acquire/release atomics, and validated ThreadSanitizer-clean over 100M-message soak tests.",
         "An open-loop, rate-paced harness with calibrated RDTSC timing drives the benchmarks. Each bottleneck is confirmed with perf c2c HITM counts and top-down analysis before it is optimised.",
@@ -369,7 +369,7 @@ export const projects: Project[] = [
           "The study isolated a 5× false-sharing penalty, and cache-line padding with producer-side index caching gave a further 40% throughput gain.",
         ],
       },
-      next: ["[TODO]"],
+      next: ["[TODO: what you would do next]"],
     },
     links: {},
   },
