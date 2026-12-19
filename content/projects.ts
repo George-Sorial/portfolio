@@ -271,8 +271,8 @@ export const projects: Project[] = [
     tags: ["PPO", "Reinforcement learning"],
     media: img("rl-on-real-hardware", "Placeholder diagram of a policy-learning loop."),
     facts: {
-      role: "[TODO]",
-      team: "[TODO]",
+      role: "[TODO: your role in the group]",
+      team: "[TODO: group size]",
       stack: ["PPO", "[TODO]"],
     },
     caseStudy: {
@@ -300,8 +300,8 @@ export const projects: Project[] = [
       "Placeholder diagram of five Raft nodes with one leader replicating a log.",
     ),
     facts: {
-      role: "[TODO: your role, e.g. Sole developer]",
-      team: "[TODO: team, e.g. Individual project]",
+      role: "Design and implementation",
+      team: "Individual project",
       stack: ["Go", "Raft", "Write-ahead logging", "Porcupine"],
     },
     caseStudy: {
@@ -346,8 +346,8 @@ export const projects: Project[] = [
       "Placeholder diagram of a ring buffer with producer and consumer indices.",
     ),
     facts: {
-      role: "[TODO: your role, e.g. Sole developer]",
-      team: "[TODO: team, e.g. Individual project]",
+      role: "Design and implementation",
+      team: "Individual project",
       stack: ["C++", "CMake", "Atomics", "perf c2c", "ThreadSanitizer"],
     },
     caseStudy: {
@@ -576,8 +576,8 @@ export const projects: Project[] = [
       "Placeholder diagram of a four-joint robot arm with joint axes.",
     ),
     facts: {
-      role: "[TODO]",
-      team: "[TODO]",
+      role: "[TODO: your role in the group]",
+      team: "[TODO: group size]",
       stack: ["ROS 2", "Kinematics", "Control"],
     },
     caseStudy: {
@@ -600,8 +600,8 @@ export const projects: Project[] = [
     tags: ["ROS 2", "Gazebo"],
     media: img("ros2-gazebo-simulation", "Placeholder diagram of a mobile robot in a simulated grid world."),
     facts: {
-      role: "[TODO]",
-      team: "[TODO]",
+      role: "[TODO: your role in the group]",
+      team: "[TODO: group size]",
       stack: ["ROS 2", "Gazebo Harmonic"],
     },
     caseStudy: {
