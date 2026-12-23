@@ -133,7 +133,7 @@ export const projects: Project[] = [
     caseStudy: {
       problem: [
         "A quadruped foot has to work on sand, mud and hard ground. The goal is a foot that adapts its contact area to the terrain with no electronics at all.",
-        "[TODO: one or two sentences on why existing feet fall short on soft terrain]",
+        "Rigid feet have a fixed contact area. On soft ground such as sand or mud they sink until the ground can carry the load, and a foot made wide enough for soft ground is a poor fit for hard ground. Adding sensors, motors and a controller to change the contact area costs mass, power and failure points on every leg.",
       ],
       approach: [
         "The adaptive behaviour is purely fluidic. As the foot sinks, a weight-driven syringe pushes fluid through slave syringes and pinch valves, which flare an eight-petal mechanism and increase the foot's surface area.",
@@ -187,8 +187,15 @@ export const projects: Project[] = [
         "Capture matters as much as code: the camera has to translate through the space, not just rotate, or COLMAP cannot triangulate and the reconstruction fragments.",
       ],
       results: {
+        figures: [
+          { label: "Camera poses registered", value: "[PLACEHOLDER]" },
+          { label: "Trajectory error (ATE)", value: "[PLACEHOLDER]" },
+          { label: "Mesh depth fit, scale and shift", value: "[PLACEHOLDER]" },
+          { label: "Splat render quality", value: "[PLACEHOLDER]" },
+        ],
         text: [
-          "[TODO: first reconstructions, and the mesh-versus-splat comparison, once they are produced]",
+          "[PLACEHOLDER: first reconstruction of the room from the SLAM pipeline, and how consistent the fused mesh is]",
+          "[PLACEHOLDER: the mesh-versus-splat comparison from the same viewpoints, geometric accuracy against visual fidelity]",
         ],
       },
       next: [
