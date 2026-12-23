@@ -281,7 +281,9 @@ export const projects: Project[] = [
       stack: ["Go", "Raft", "Write-ahead logging", "Porcupine"],
     },
     caseStudy: {
-      problem: ["[TODO: the problem this project set out to solve]"],
+      problem: [
+        "A single server is a single point of failure, but a replicated store has to stay correct when nodes crash mid-write. Acknowledged writes must never be lost and replicas must never disagree.",
+      ],
       approach: [
         "Implemented Raft leader election and log replication from the paper spec, with a persistent log, an RPC layer, client redirection and crash/rejoin.",
         "The log is a write-ahead log protected by CRC32 checksums.",
@@ -301,7 +303,10 @@ export const projects: Project[] = [
           "Scaling from 3 to 5 nodes cost 24% of write throughput (9.4k to 7.1k ops/s, p99 12 ms).",
         ],
       },
-      next: ["[TODO: what you would do next]"],
+      next: [
+        "Run the same chaos harness on larger clusters and with network partitions, not only process kills.",
+        "Measure how failover time and write throughput change as the cluster grows past 5 nodes.",
+      ],
     },
     links: {},
   },
@@ -327,7 +332,9 @@ export const projects: Project[] = [
       stack: ["C++", "CMake", "Atomics", "perf c2c", "ThreadSanitizer"],
     },
     caseStudy: {
-      problem: ["[TODO: the problem this project set out to solve]"],
+      problem: [
+        "A mutex-guarded queue puts a lock between threads, and its tail latency shows up in microseconds. The question was how low inter-thread latency can go with a lock-free design, and which memory-layout effects such as false sharing set the limit.",
+      ],
       approach: [
         "A mutex-guarded bounded queue is the baseline. It is replaced by a lock-free single-producer / single-consumer ring buffer built on acquire/release atomics, and validated ThreadSanitizer-clean over 100M-message soak tests.",
         "An open-loop, rate-paced harness with calibrated RDTSC timing drives the benchmarks. Each bottleneck is confirmed with perf c2c HITM counts and top-down analysis before it is optimised.",
@@ -345,7 +352,10 @@ export const projects: Project[] = [
           "The study isolated a 5× false-sharing penalty, and cache-line padding with producer-side index caching gave a further 40% throughput gain.",
         ],
       },
-      next: ["[TODO: what you would do next]"],
+      next: [
+        "Benchmark further queue designs and contention patterns against the SPSC ring with the same harness.",
+        "Keep confirming each bottleneck with perf c2c and top-down analysis before optimising it.",
+      ],
     },
     links: {},
   },
@@ -396,7 +406,10 @@ export const projects: Project[] = [
           "The end-effector travels only 1.34% further than the ideal target path (0.753 m against 0.743 m), so the jitter penalty removed the micro-oscillations that precision rewards alone tend to cause.",
         ],
       },
-      next: ["[TODO: what you would do next]"],
+      next: [
+        "Test the policy on trajectories beyond the figure-eight and on other arms.",
+        "Check how far the smoothing filter and jitter penalty carry over to a physical arm.",
+      ],
     },
     links: { github: "https://github.com/George-Sorial/humanoid-effector-tracking-challenge" },
   },
@@ -487,7 +500,10 @@ export const projects: Project[] = [
           "Lesson preparation fell from about 30 minutes to under one minute per lesson, and the batch pipeline produced decks for 50+ students without any manual slide authoring.",
         ],
       },
-      next: ["[TODO: what you would do next]"],
+      next: [
+        "Add a review step so a tutor can check generated decks before they reach students.",
+        "Extend the pipeline to more exam boards and lesson types.",
+      ],
     },
     links: { github: "https://github.com/George-Sorial/tutor-tools" },
   },
@@ -531,7 +547,10 @@ export const projects: Project[] = [
           "The hybrid navigation system cut trajectory tracking errors by 83% across the course, and the closed-loop controller improved tracking precision by 78% during high-speed manoeuvres. Our team of six placed first for line-following accuracy (87%) and speed, completing the course in 23.4 seconds.",
         ],
       },
-      next: ["[TODO: what you would do next]"],
+      next: [
+        "Tune the global planner and the potential-field terms for faster courses.",
+        "Add more sensing to the closed-loop controller to push line-following accuracy past 87%.",
+      ],
     },
     links: { github: "https://github.com/George-Sorial/autonomous-obstacle-course-robot" },
   },
@@ -580,7 +599,9 @@ export const projects: Project[] = [
           "PoE needed two frames instead of five, and changing the joint 3 axis meant changing one number instead of four. PoE is also better suited to calibration. DH uses four numbers per joint instead of six and gives the pose of every link. The write-up recommends building the model with PoE and keeping DH as an independent check.",
         ],
       },
-      next: ["[TODO: what you would do next]"],
+      next: [
+        "Use the PoE model for inverse kinematics and control of the arm, keeping DH as an independent check and for the link frames.",
+      ],
     },
     links: {},
   },

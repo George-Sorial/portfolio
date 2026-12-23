@@ -65,9 +65,11 @@ export const experience: Experience[] = [
     location: "London",
     keyFigure: { value: "40+", label: "researchers overseen" },
     bullets: [
-      "[TODO outcomes, e.g. projects shipped, papers]",
+      "Lead the lab's 2026–27 research programme, overseeing 40+ researchers across credit-risk modelling, an LLM risk-reporting assistant, medical robotics, and snake and vine robots.",
+      "Building an agentic RAG assistant for the lab, searching its papers and cross-institution partner datasets (Imperial, UCL, KCL, LSE).",
       "Proposed a QMUL Undergraduate Research Lab with PhD/postdoc mentorship.",
     ],
+    relatedProject: "research-lab-copilot",
     research: {
       title: "Research projects led, 2026–27",
       items: [
@@ -87,7 +89,10 @@ export const experience: Experience[] = [
     end: "[TODO end]", // "YYYY-MM", or delete this line for "Present"
     location: "London",
     keyFigure: { value: "5", label: "universities" },
-    bullets: ["[TODO, e.g. cross-university project-tracking database]"],
+    bullets: [
+      "Board member of the London Initiative for Collegiate AI, which connects AI work across Imperial, UCL, KCL, QMUL and LSE.",
+      "[TODO: what you have done on the board, e.g. a cross-university project-tracking database]",
+    ],
     group: "leadership",
   },
 ];
