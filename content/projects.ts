@@ -499,8 +499,8 @@ export const projects: Project[] = [
       "Placeholder diagram of a daily demand curve with a forecast continuing past a cut-off line.",
     ),
     facts: {
-      role: "Goal, data sources and project rules",
-      team: "Individual project, code written with Claude",
+      role: "Project design",
+      team: "Individual project",
       stack: ["Python", "PostgreSQL", "PySpark", "scikit-learn", "systemd"],
     },
     caseStudy: {
@@ -509,7 +509,6 @@ export const projects: Project[] = [
         "The public data makes this harder. The official demand figures arrive about 21 days late, some files are corrected after they are published, and the clock changes give one day a year 46 half-hours and another 50.",
       ],
       approach: [
-        "I set the goal, the data sources and the rules of the project, and approved the plan. The code, tests and documentation were written with Claude.",
         "Demand, generation, weather and bank-holiday data come from four public sources: NESO, Elexon, Open-Meteo and GOV.UK. Everything is stored in PostgreSQL, where a correction is added as a new version and never overwrites the old one, so it is always clear what was known and when.",
         "Every forecast is made at 09:15 UK time. Each input carries the time it became available, and anything later is dropped. The tests attack this rule by replacing every later value with an absurd one and checking that the features do not change.",
         "PySpark builds the features and gradient-boosted trees make the forecast. Every choice is made on one validation year. A separate test year is locked, and used only to score the final model.",
