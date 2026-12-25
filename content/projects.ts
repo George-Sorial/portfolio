@@ -499,7 +499,7 @@ export const projects: Project[] = [
       "Placeholder diagram of a daily demand curve with a forecast continuing past a cut-off line.",
     ),
     facts: {
-      role: "Project design",
+      role: "Design and implementation",
       team: "Individual project",
       stack: ["Python", "PostgreSQL", "PySpark", "scikit-learn", "systemd"],
     },
