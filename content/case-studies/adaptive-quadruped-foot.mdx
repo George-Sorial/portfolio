@@ -17,8 +17,21 @@ There are no sensors, actuators or electronics anywhere in the foot.
 
 ### Questions the design had to answer
 
-- Does **0.9 bar** flare the petals against terrain loads?
-- At what sink depth should the petals start to open on sand, mud and hard ground?
-- Which materials, print settings and tolerances survive repeated wet use?
+**Does 0.9 bar flare the petals?** On paper, yes. A 15 N load gives 0.91 bar,
+and the return springs need up to 4.62 N.
 
-<Todo>[TODO: answers, test photos and the measured petal-spread curve]</Todo>
+- Stage 1, one 5 mL slave syringe: 10.38 N, or 2.25× the spring force
+- Stage 2, adding a 3 mL syringe: 15.74 N, or 3.41×
+- Stage 3, adding another 3 mL syringe: 21.09 N, or 4.57×
+
+The first stage is the critical one, because one syringe works alone. A 3 mL
+syringe there would give only 1.16×, below the 1.5× safety factor, so it uses 5 mL.
+These figures leave out friction, seal drag and tubing stretch.
+
+**How much margin is there?** Not much. Filling all three syringes takes 1.70 mL
+of the 1.98 mL available, so about 0.6 mL of trapped air would stop the foot
+opening fully. Bleeding the circuit carefully matters.
+
+**When should the petals open?** Late enough to ignore stones. With the tuned
+9 mm ring and 1.0 mm valve threshold, the second stage fires at a step of about
+8 mm, up from 5.2 mm. The advantage fades once stones reach 10 to 12 mm.

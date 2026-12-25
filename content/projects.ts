@@ -102,15 +102,18 @@ export const projects: Project[] = [
     summary:
       "A quadruped foot that adapts to sand, mud and hard ground with no electronics at all. Its adaptive behaviour is purely fluidic: a weight-driven syringe, slave syringes and pinch valves flare an eight-petal mechanism as the foot sinks, increasing its surface area.",
     tags: ["Microfluidics", "Hydraulics", "CAD", "TPU printing"],
-    media: img(
-      "adaptive-quadruped-foot",
-      "Placeholder diagram of an eight-petal adaptive foot, viewed from below.",
-    ),
+    media: {
+      type: "image",
+      src: "/images/projects/adaptive-quadruped-foot.webp",
+      alt: "3D render of the adaptive foot with its eight petals open, showing the slave syringes, return springs and stepped soles.",
+      width: 789,
+      height: 493,
+    },
     keyFigures: [
       { label: "Electronics", value: "None" },
       { label: "Petals", value: "8" },
       { label: "Target venue", value: "IROS 2027" },
-      { label: "Headline result", value: "[TODO]" },
+      { label: "Contact area, simulated", value: "17 → 150 cm²" },
     ],
     role: {
       title: "Foot mechanics",
@@ -120,37 +123,44 @@ export const projects: Project[] = [
         "Designed the hydraulic mechanism",
         "Sized the weight-driven syringe, slave syringes, tubing and pinch valves",
         "Did the pressure and force calculations (does 0.9 bar flare the petals against terrain loads?)",
-        "Prototyped and tested sink-depth thresholds on sand, mud and hard ground",
-        "Measured petal spread against sink depth, and the resulting surface-area gain",
+        "Placed the petal hinge axis 17.5 mm above the peg face to help keep the hinges clear of mud",
         "Chose materials and settled the print, tolerance and waterproofing questions",
       ],
     },
     facts: {
       role: "Foot mechanics",
       team: "5-person group project",
-      stack: ["CAD", "Hydraulics", "Microfluidics", "TPU printing"],
+      stack: ["CAD", "Hydraulics", "Microfluidics", "PETG and TPU printing", "MuJoCo"],
     },
     caseStudy: {
       problem: [
-        "A quadruped foot has to work on sand, mud and hard ground. The goal is a foot that adapts its contact area to the terrain with no electronics at all.",
-        "Rigid feet have a fixed contact area. On soft ground such as sand or mud they sink until the ground can carry the load, and a foot made wide enough for soft ground is a poor fit for hard ground. Adding sensors, motors and a controller to change the contact area costs mass, power and failure points on every leg.",
+        "Most quadrupeds are built for dry, granular ground and often struggle on mud. Sinkage depends on bearing pressure, so a larger contact area sinks less. The aim is a foot that stays small on hard ground and opens only when the ground is soft.",
+        "Most adaptive robotic feet rely on active actuation or compliance. This one uses only the robot's own weight, and little published work covers the risk that comes with that: a passive, multi-stage foot opening by accident on uneven ground.",
       ],
       approach: [
-        "The adaptive behaviour is purely fluidic. As the foot sinks, a weight-driven syringe pushes fluid through slave syringes and pinch valves, which flare an eight-petal mechanism and increase the foot's surface area.",
-        "Stepped concentric soles (0, 6 and 12 mm) with TPU studded caps set the sink-depth thresholds at which the petals begin to open.",
+        "The adaptive behaviour is purely fluidic. As the foot sinks, a weight-driven syringe pushes fluid through pinch valves into slave syringes, which flare an eight-petal mechanism and increase the foot's contact area. Return springs fold the petals when the foot lifts.",
+        "Three stepped concentric soles, at 0, 6 and 12 mm, touch the ground in turn as the foot sinks. Each one opens the valve for the next stage. Rigid parts are designed for PETG, with studded TPU 95A caps for grip.",
+        "A MuJoCo model checks the petal kinematics against the CAD and tests the foot on flat floors and raised steps. A search over 49 combinations of ring height and valve threshold, on simulated gravel, then looks for the lowest trigger height that does not open the foot by mistake.",
       ],
       results: {
         figures: [
-          { label: "Electronics", value: "None" },
-          { label: "Petals", value: "8" },
-          { label: "Sole steps", value: "0 / 6 / 12 mm" },
-          { label: "Headline result", value: "[TODO]" }, // e.g. surface-area gain at a given sink depth
+          { label: "Contact area at full deployment, against soles alone", value: "17 → 150 cm²" },
+          { label: "Pressure at 15 N load, calculated", value: "0.91 bar" },
+          { label: "Largest petal-angle error, model against CAD", value: "1.74°" },
+          { label: "False triggers on new gravel, before and after tuning", value: "35% → 0%" },
         ],
         text: [
-          "[TODO: measured petal spread against sink depth, and the resulting surface-area gain on sand, mud and hard ground]",
+          "These are simulated and calculated results. The prototype has not been built yet, so none of them has been confirmed on a physical foot.",
+          "The third stage gives an estimated 150 cm² of contact area, against about 17 cm² for the soles alone.",
+          "The simulated petals follow the CAD to within 1.74° over their full travel, inside the 2° tolerance. On a flat floor, rings 2 and 3 stay disengaged up to 18 N, 20% over the design load.",
+          "Raising ring 2 from 6 to 9 mm and lowering the valve threshold from 1.2 to 1.0 mm cut false triggers on 120 new gravel fields from 35% to 0% (95% interval 0 to 3.1%). With load, print error and stones varied together, the rate was 2%. The cost is a later response: in loam and sandy loam the foot sinks 2.0 to 2.4 mm further before the second stage fires.",
         ],
       },
-      next: ["[TODO: what you would do next]"],
+      next: [
+        "Print the foot and bench-test the circuit for leakage at 0.9 bar, valve closure and real slave force.",
+        "Compare it with a rigid foot on a mud test rig, then on a quadruped, and use the data to correct the simulation.",
+        "Add the open petals to the soil model and tune the remaining design parameters.",
+      ],
     },
     links: {},
     mdx: true,
@@ -274,9 +284,9 @@ export const projects: Project[] = [
     year: "2026",
     status: "Completed",
     description:
-      "A Raft-replicated key-value store in Go: 1.1M acknowledged writes and 47 random SIGKILLs with zero state divergence.",
+      "A Raft-replicated key-value store in Go: 266,403 acknowledged writes and 26 random SIGKILLs with none lost.",
     summary:
-      "A fault-tolerant key-value store in Go, built from the Raft paper over a CRC32-checksummed write-ahead log. A 30-minute chaos run on a 5-node cluster killed nodes at random 47 times, with zero state divergence across 1.1M acknowledged writes.",
+      "A fault-tolerant key-value store in Go, built from the Raft paper over a CRC32-checksummed write-ahead log. A 4-minute chaos run on a 5-node cluster killed nodes at random 26 times. All 266,403 acknowledged writes survived and every node ended with identical state.",
     tags: ["Go", "Raft", "Write-ahead log"],
     media: img(
       "raft-key-value-store",
@@ -285,34 +295,37 @@ export const projects: Project[] = [
     facts: {
       role: "Design and implementation",
       team: "Individual project",
-      stack: ["Go", "Raft", "Write-ahead logging", "Porcupine"],
+      stack: ["Go", "Raft", "Write-ahead logging", "net/rpc"],
     },
     caseStudy: {
       problem: [
         "A single server is a single point of failure, but a replicated store has to stay correct when nodes crash mid-write. Acknowledged writes must never be lost and replicas must never disagree.",
       ],
       approach: [
-        "Implemented Raft leader election and log replication from the paper spec, with a persistent log, an RPC layer, client redirection and crash/rejoin.",
-        "The log is a write-ahead log protected by CRC32 checksums.",
-        "A chaos harness kills nodes at random with SIGKILL. Per-node FNV-64 state hashes check that replicas never diverge, and a Porcupine check verifies linearizability.",
-        "A custom benchmark harness separates fsync latency from consensus overhead, and was used to tune the randomised election timeouts (400–700 ms).",
+        "Leader election, log replication, crash recovery and snapshotting are implemented from the Raft paper, with no code from an existing library. The consensus package knows nothing about key-value stores, so it can be tested on its own over an in-memory network that drops, delays and partitions messages.",
+        "Log entries go to a write-ahead log with CRC32 checksums and are fsynced before a node replies. Torn writes are repaired on restart.",
+        "Reads come in three modes: from the leader's local map (fast, but can be stale), through the log, or with ReadIndex, which is linearizable without a disk write.",
+        "A chaos harness kills and restarts nodes at random while clients write, then checks that every node has the same FNV-64 state hash, that no acknowledged write is missing, that no unknown key exists and that counters never went backwards. It also fails if it had nothing to check, after an early version passed while testing an almost empty store.",
       ],
       results: {
         figures: [
-          { label: "Acknowledged writes, no loss", value: "1.1M" },
-          { label: "Randomised SIGKILLs survived", value: "47" },
-          { label: "Leader failover, p50", value: "610 ms" },
-          { label: "Leader failover, p95", value: "< 890 ms" },
+          { label: "Acknowledged writes, none lost", value: "266,403" },
+          { label: "Random SIGKILLs in 4 minutes", value: "26" },
+          { label: "Leader failover, p50", value: "553 ms" },
+          { label: "Leader failover, p95", value: "765 ms" },
         ],
         text: [
-          "Crash-consistency held across 1.1M acknowledged writes and 47 randomised SIGKILLs in a 30-minute chaos run on a 5-node cluster, with zero state divergence and a clean linearizability check.",
-          "Leader failover recovered in 610 ms at p50 (p95 under 890 ms) over 50 trials.",
-          "Scaling from 3 to 5 nodes cost 24% of write throughput (9.4k to 7.1k ops/s, p99 12 ms).",
+          "All five nodes ended the chaos run with the same state hash across 114,185 keys, after 26 kills and 26 restarts.",
+          "Failover is timed as a client sees it, from killing the leader to the next successful write, over 50 trials on 3 nodes with 400–700 ms election timeouts.",
+          "Going from 3 to 5 nodes cost 43% of write throughput with 8 concurrent clients (1,787 to 1,017 ops/s), but only 9% with 64 (1,838 to 1,669 ops/s).",
+          "Most of the cost of a write is the disk: one fsync takes about 122 μs, against 0.9 μs for the write itself. Sharing one fsync across 16 records cuts the cost to 9.8 μs per record, about 12 times less.",
+          "The benchmarks ran on a 2-vCPU cloud container with every node sharing one disk, so the shape of the results matters more than the absolute numbers.",
         ],
       },
       next: [
-        "Run the same chaos harness on larger clusters and with network partitions, not only process kills.",
-        "Measure how failover time and write throughput change as the cluster grows past 5 nodes.",
+        "Record the full operation history and check it with Porcupine, to test linearizability and not only the final state.",
+        "Batch client commands into one log entry, and move the leader's fsync outside its main lock.",
+        "Support changing the cluster's members while it runs.",
       ],
     },
     links: {},
@@ -336,15 +349,16 @@ export const projects: Project[] = [
     facts: {
       role: "Design and implementation",
       team: "Individual project",
-      stack: ["C++", "CMake", "Atomics", "perf c2c", "ThreadSanitizer"],
+      stack: ["C++20", "CMake", "Atomics", "perf c2c", "ThreadSanitizer"],
     },
     caseStudy: {
       problem: [
         "A mutex-guarded queue puts a lock between threads, and its tail latency shows up in microseconds. The question was how low inter-thread latency can go with a lock-free design, and which memory-layout effects such as false sharing set the limit.",
       ],
       approach: [
-        "A mutex-guarded bounded queue is the baseline. It is replaced by a lock-free single-producer / single-consumer ring buffer built on acquire/release atomics, and validated ThreadSanitizer-clean over 100M-message soak tests.",
-        "An open-loop, rate-paced harness with calibrated RDTSC timing drives the benchmarks. Each bottleneck is confirmed with perf c2c HITM counts and top-down analysis before it is optimised.",
+        "A mutex-guarded bounded queue is the baseline. It is replaced by a lock-free single-producer / single-consumer ring buffer built on acquire/release atomics. Eight queue variants run in the same harness, including four versions of the ring that differ by one change each, so every optimisation can be measured separately.",
+        "The queues are checked with ThreadSanitizer, AddressSanitizer and a 100M-message soak test. A deliberately broken ring confirms that ThreadSanitizer can catch this kind of bug.",
+        "An open-loop, rate-paced harness with pinned threads and calibrated RDTSC timing drives the benchmarks. Messages go out on a fixed timetable, so a slow queue cannot hide its own worst latencies. Each bottleneck is confirmed with perf c2c HITM counts and top-down analysis before it is optimised.",
         "A false-sharing and cache-line layout study covers cache-line padding and producer-side index caching.",
       ],
       results: {
@@ -360,8 +374,8 @@ export const projects: Project[] = [
         ],
       },
       next: [
-        "Benchmark further queue designs and contention patterns against the SPSC ring with the same harness.",
-        "Keep confirming each bottleneck with perf c2c and top-down analysis before optimising it.",
+        "Repeat the runs on a second processor, since the results so far come from one machine and one microarchitecture.",
+        "Make consumers do real work between messages, so the caches are not unrealistically warm.",
       ],
     },
     links: {},
@@ -569,9 +583,9 @@ export const projects: Project[] = [
     year: "2026",
     status: "Completed",
     description:
-      "Forward kinematics and the space Jacobian of a 4-joint arm, modelled twice (DH and PoE) in MATLAB. EMS627, QMUL.",
+      "Forward kinematics and the space Jacobian of a 4-joint arm, modelled twice (DH and PoE) in MATLAB.",
     summary:
-      "Coursework for EMS627 at QMUL. The OpenMANIPULATOR-X is modelled with standard DH parameters and with the product of exponentials, in MATLAB. The two models give the same end-effector pose, and the PoE model also gives the space Jacobian and the end-effector velocity Jacobian.",
+      "The OpenMANIPULATOR-X is modelled with standard DH parameters and with the product of exponentials, in MATLAB. The two models give the same end-effector pose, and the PoE model also gives the space Jacobian and the end-effector velocity Jacobian.",
     tags: ["MATLAB", "Kinematics", "DH", "Product of exponentials"],
     media: {
       type: "image",
@@ -587,7 +601,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       problem: [
-        "Model the kinematics of the OpenMANIPULATOR-X, a four-joint arm, from the dimensions and joint conventions in the course brief. Then compare two ways of building the model.",
+        "Model the kinematics of the OpenMANIPULATOR-X, a four-joint arm, from its dimensions and joint conventions. Then compare two ways of building the model.",
       ],
       approach: [
         "DH: frames assigned with the standard convention. Link 2 is slanted by 10.62°, so 79.38° is added to θ2 and taken off θ3. Transforms come from a MATLAB function built on make_tfMatrix and are multiplied left to right.",
@@ -601,7 +615,7 @@ export const projects: Project[] = [
           { label: "Random poses checked vs closed form", value: "1,000" },
         ],
         text: [
-          "At the home pose the end effector sits at (0.274, 0, 0.205) m, which agrees with the dimensions in the brief.",
+          "At the home pose the end effector sits at (0.274, 0, 0.205) m, which agrees with the arm's dimensions.",
           "The DH and PoE models give the same pose to rounding error, and the two matrices are algebraically identical. The DH position also matches the hand-derived trigonometry at 1,000 random poses.",
           "PoE needed two frames instead of five, and changing the joint 3 axis meant changing one number instead of four. PoE is also better suited to calibration. DH uses four numbers per joint instead of six and gives the pose of every link. The write-up recommends building the model with PoE and keeping DH as an independent check.",
         ],

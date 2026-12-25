@@ -85,8 +85,7 @@ export const experience: Experience[] = [
   {
     role: "Board Member",
     org: "London Initiative for Collegiate AI (LICA): Imperial, UCL, KCL, QMUL, LSE",
-    start: "[TODO start]",
-    end: "[TODO end]", // "YYYY-MM", or delete this line for "Present"
+    start: "2026-09",
     location: "London",
     keyFigure: { value: "5", label: "universities" },
     bullets: [
