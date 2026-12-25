@@ -336,7 +336,7 @@ export const projects: Project[] = [
     category: "software",
     domain: "Systems",
     year: "2026",
-    status: "In progress",
+    status: "Completed",
     description:
       "How much does a mutex cost, and what does a lock-free ring buy? Eight queue designs in one test harness.",
     summary:
@@ -481,6 +481,57 @@ export const projects: Project[] = [
       ],
     },
     links: { github: "https://github.com/George-Sorial/Research-Lab-Copilot" },
+  },
+  {
+    slug: "grid-oracle",
+    title: "Grid Oracle: electricity demand forecasting",
+    category: "software",
+    domain: "Forecasting",
+    year: "2026",
+    status: "In progress",
+    description:
+      "A pipeline that forecasts Great Britain's electricity demand a day ahead, using only what was known at the time.",
+    summary:
+      "A pipeline built to forecast Great Britain's national electricity demand for each half-hour of the next day. It saves each forecast before the day begins, then scores it against what happened, next to the system operator's own forecast and the same time last week.",
+    tags: ["Python", "PostgreSQL", "PySpark", "scikit-learn"],
+    media: img(
+      "grid-oracle",
+      "Placeholder diagram of a daily demand curve with a forecast continuing past a cut-off line.",
+    ),
+    facts: {
+      role: "Goal, data sources and project rules",
+      team: "Individual project, code written with Claude",
+      stack: ["Python", "PostgreSQL", "PySpark", "scikit-learn", "systemd"],
+    },
+    caseStudy: {
+      problem: [
+        "Forecasting demand is easy to get wrong in a way that looks right. If a model sees any number that was not available when the forecast was made, its score is too good and cannot be repeated live.",
+        "The public data makes this harder. The official demand figures arrive about 21 days late, some files are corrected after they are published, and the clock changes give one day a year 46 half-hours and another 50.",
+      ],
+      approach: [
+        "I set the goal, the data sources and the rules of the project, and approved the plan. The code, tests and documentation were written with Claude.",
+        "Demand, generation, weather and bank-holiday data come from four public sources: NESO, Elexon, Open-Meteo and GOV.UK. Everything is stored in PostgreSQL, where a correction is added as a new version and never overwrites the old one, so it is always clear what was known and when.",
+        "Every forecast is made at 09:15 UK time. Each input carries the time it became available, and anything later is dropped. The tests attack this rule by replacing every later value with an absurd one and checking that the features do not change.",
+        "PySpark builds the features and gradient-boosted trees make the forecast. Every choice is made on one validation year. A separate test year is locked, and used only to score the final model.",
+        "Live forecasts go into a ledger table. The database refuses edits and deletes, and refuses any forecast made after its half-hour has started.",
+      ],
+      results: {
+        figures: [
+          { label: "Forecast cut-off, UK time", value: "09:15" },
+          { label: "Benchmarks it is scored against", value: "2" },
+          { label: "Length of the locked test period", value: "1 year" },
+        ],
+        text: [
+          "There is no accuracy result yet. The pipeline has been tested on invented data only, and has not been run on the real data.",
+        ],
+      },
+      next: [
+        "Download the real data, choose the model on the validation year and score it once on the test year.",
+        "Start the daily forecast, so that a live record builds up next to the system operator's.",
+        "Publish the result either way, with a breakdown of where the forecast wins and loses.",
+      ],
+    },
+    links: {},
   },
   {
     slug: "lesson-slide-generator",

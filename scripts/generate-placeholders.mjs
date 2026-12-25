@@ -125,6 +125,22 @@ const motifs = {
     return s;
   },
   "humanoid-effector-tracking": () => "",
+  "grid-oracle": () => {
+    // Illustrative shape only, not real demand data.
+    const y = (x) => 520 - 150 * Math.sin((x - 420) / 190) - 60 * Math.sin((x - 200) / 80);
+    const path = (from, to, dy = 0) => {
+      let d = "";
+      for (let x = from; x <= to; x += 10) d += `${d ? "L" : "M"}${x} ${(y(x) + dy).toFixed(1)} `;
+      return d;
+    };
+    let s = `<line x1="160" y1="800" x2="1440" y2="800" stroke="${C.sky}" stroke-width="3"/>`;
+    for (let i = 0; i <= 16; i++) s += `<line x1="${160 + i * 80}" y1="800" x2="${160 + i * 80}" y2="${i % 4 ? 812 : 824}" stroke="${C.sky}" stroke-width="3"/>`;
+    s += `<path d="${path(160, 800)}" fill="none" stroke="${C.stone}" stroke-width="7"/>`;
+    s += `<path d="${path(800, 1440)}" fill="none" stroke="${C.gold}" stroke-width="7" stroke-dasharray="18 12"/>`;
+    s += `<path d="${path(800, 1440, 46)}" fill="none" stroke="${C.sky}" stroke-width="4" opacity="0.7"/>`;
+    s += `<line x1="800" y1="200" x2="800" y2="800" stroke="${C.gold}" stroke-width="3" stroke-dasharray="6 10"/>`;
+    return s;
+  },
   "lesson-slide-generator": () => {
     let s = `<rect x="200" y="220" width="560" height="400" fill="${C.panel}" stroke="${C.sky}" stroke-width="3"/>`;
     for (let r = 0; r < 6; r++) s += `<line x1="200" y1="${280 + r * 56}" x2="760" y2="${280 + r * 56}" stroke="${C.line}" stroke-width="2"/>`;
