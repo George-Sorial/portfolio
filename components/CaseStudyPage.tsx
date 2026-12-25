@@ -90,6 +90,7 @@ export function CaseStudyPage({
     textRow("Status", project.status),
   ];
   const { caseStudy: cs } = project;
+  const hasResults = !!cs.results.figures?.length || cs.results.text.length > 0;
   const hasLinks = !!project.links && Object.values(project.links).some(Boolean);
 
   return (
@@ -171,14 +172,16 @@ export function CaseStudyPage({
                 </Section>
               </Reveal>
             )}
-            <Reveal>
-              <Section id="results" title="Results">
-                {cs.results.figures && cs.results.figures.length > 0 && (
-                  <KeyFigures figures={cs.results.figures} size="lg" className="mb-8" />
-                )}
-                <Paragraphs items={cs.results.text} />
-              </Section>
-            </Reveal>
+            {hasResults && (
+              <Reveal>
+                <Section id="results" title="Results">
+                  {cs.results.figures && cs.results.figures.length > 0 && (
+                    <KeyFigures figures={cs.results.figures} size="lg" className="mb-8" />
+                  )}
+                  <Paragraphs items={cs.results.text} />
+                </Section>
+              </Reveal>
+            )}
             <Reveal>
               <Section id="next" title="What I’d do next">
                 <Bullets items={cs.next} />

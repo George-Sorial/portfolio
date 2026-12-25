@@ -197,16 +197,8 @@ export const projects: Project[] = [
         "Capture matters as much as code: the camera has to translate through the space, not just rotate, or COLMAP cannot triangulate and the reconstruction fragments.",
       ],
       results: {
-        figures: [
-          { label: "Camera poses registered", value: "[PLACEHOLDER]" },
-          { label: "Trajectory error (ATE)", value: "[PLACEHOLDER]" },
-          { label: "Mesh depth fit, scale and shift", value: "[PLACEHOLDER]" },
-          { label: "Splat render quality", value: "[PLACEHOLDER]" },
-        ],
-        text: [
-          "[PLACEHOLDER: first reconstruction of the room from the SLAM pipeline, and how consistent the fused mesh is]",
-          "[PLACEHOLDER: the mesh-versus-splat comparison from the same viewpoints, geometric accuracy against visual fidelity]",
-        ],
+        // Hidden on the page until there is something to report.
+        text: [],
       },
       next: [
         "Add trajectory metrics (ATE and RPE) against the COLMAP reference, and test whether hloc or Metric3D v2 reduce scale drift.",
@@ -290,7 +282,7 @@ export const projects: Project[] = [
     tags: ["Go", "Raft", "Write-ahead log"],
     media: img(
       "raft-key-value-store",
-      "Placeholder diagram of five Raft nodes with one leader replicating a log.",
+      "Diagram of a Raft cluster: a client writes to the leader, which copies its log to four followers.",
     ),
     facts: {
       role: "Design and implementation",
@@ -344,7 +336,7 @@ export const projects: Project[] = [
     tags: ["C++", "Atomics", "perf"],
     media: img(
       "low-latency-benchmark-suite",
-      "Placeholder diagram of a ring buffer with producer and consumer indices.",
+      "Diagram of a ring buffer with one producer and one consumer, each with its index on its own cache line.",
     ),
     facts: {
       role: "Design and implementation",
@@ -496,7 +488,7 @@ export const projects: Project[] = [
     tags: ["Python", "PostgreSQL", "PySpark", "scikit-learn"],
     media: img(
       "grid-oracle",
-      "Placeholder diagram of a daily demand curve with a forecast continuing past a cut-off line.",
+      "Diagram of the pipeline: four data sources feed PostgreSQL, a 09:15 cut-off drops later data, then features, forecast, ledger and scoring.",
     ),
     facts: {
       role: "Design and implementation",

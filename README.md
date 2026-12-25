@@ -158,7 +158,8 @@ Copy the printed `width` and `height` into the `media` entry. Explicit dimension
 page never shifts while images load. `assets-src/` is git-ignored, so only the optimised files
 are committed.
 
-The images in `public/images/projects/` are **generated placeholder diagrams**. Each is
+The Raft, low-latency and Grid Oracle diagrams come from `node scripts/generate-diagrams.mjs`.
+Some other images in `public/images/projects/` are still **generated placeholders**. Each is
 labelled "PLACEHOLDER" and can be regenerated with `node scripts/generate-placeholders.mjs`.
 Replace each one with a real photo or render using the same file name, or point `media.src`
 at a new file.

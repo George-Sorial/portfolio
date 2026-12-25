@@ -69,36 +69,6 @@ const motifs = {
     s += `<polygon points="1300,215 1300,295 1370,255" fill="${C.sky}"/>`;
     return s;
   },
-  "raft-key-value-store": () => {
-    let s = "";
-    const nodes = Array.from({ length: 5 }, (_, i) => {
-      const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-      return [800 + Math.cos(a) * 300, 470 + Math.sin(a) * 300];
-    });
-    for (const [x, y] of nodes.slice(1)) s += `<line x1="${nodes[0][0]}" y1="${nodes[0][1]}" x2="${x}" y2="${y}" stroke="${C.sky}" stroke-width="2" stroke-dasharray="8 8"/>`;
-    nodes.forEach(([x, y], i) => {
-      s += `<circle cx="${x}" cy="${y}" r="64" fill="${C.panel}" stroke="${i === 0 ? C.gold : C.sky}" stroke-width="${i === 0 ? 6 : 3}"/>`;
-      for (let k = 0; k < (i === 0 ? 5 : 3 + (i % 2)); k++) s += `<rect x="${x - 40 + k * 17}" y="${y - 8}" width="13" height="16" fill="${k < 3 ? C.stone : C.sky}"/>`;
-    });
-    return s;
-  },
-  "low-latency-benchmark-suite": () => {
-    let s = "";
-    const cx = 800, cy = 470, r1 = 210, r2 = 320, n = 16;
-    for (let i = 0; i < n; i++) {
-      const a0 = (i / n) * 2 * Math.PI, a1 = ((i + 0.9) / n) * 2 * Math.PI;
-      const p = (r, a) => `${(cx + Math.cos(a) * r).toFixed(1)} ${(cy + Math.sin(a) * r).toFixed(1)}`;
-      const filled = i >= 3 && i < 10;
-      s += `<path d="M${p(r1, a0)} L${p(r2, a0)} A${r2} ${r2} 0 0 1 ${p(r2, a1)} L${p(r1, a1)} A${r1} ${r1} 0 0 0 ${p(r1, a0)} Z" fill="${filled ? C.sky : C.panel}" stroke="${C.line}" stroke-width="2"/>`;
-    }
-    const tip = (i, col) => {
-      const a = (i / n) * 2 * Math.PI;
-      return `<line x1="${cx + Math.cos(a) * 80}" y1="${cy + Math.sin(a) * 80}" x2="${cx + Math.cos(a) * 200}" y2="${cy + Math.sin(a) * 200}" stroke="${col}" stroke-width="6"/>`;
-    };
-    s += tip(3, C.gold) + tip(10, C.stone);
-    s += `<circle cx="${cx}" cy="${cy}" r="18" fill="${C.gold}"/>`;
-    return s;
-  },
   "openmanipulator-x-kinematics": () => {
     let s = `<rect x="560" y="800" width="240" height="30" fill="${C.panel}" stroke="${C.sky}" stroke-width="2"/>`;
     const pts = [[680, 800], [680, 560], [900, 380], [1120, 470], [1200, 560]];
@@ -125,22 +95,6 @@ const motifs = {
     return s;
   },
   "humanoid-effector-tracking": () => "",
-  "grid-oracle": () => {
-    // Illustrative shape only, not real demand data.
-    const y = (x) => 520 - 150 * Math.sin((x - 420) / 190) - 60 * Math.sin((x - 200) / 80);
-    const path = (from, to, dy = 0) => {
-      let d = "";
-      for (let x = from; x <= to; x += 10) d += `${d ? "L" : "M"}${x} ${(y(x) + dy).toFixed(1)} `;
-      return d;
-    };
-    let s = `<line x1="160" y1="800" x2="1440" y2="800" stroke="${C.sky}" stroke-width="3"/>`;
-    for (let i = 0; i <= 16; i++) s += `<line x1="${160 + i * 80}" y1="800" x2="${160 + i * 80}" y2="${i % 4 ? 812 : 824}" stroke="${C.sky}" stroke-width="3"/>`;
-    s += `<path d="${path(160, 800)}" fill="none" stroke="${C.stone}" stroke-width="7"/>`;
-    s += `<path d="${path(800, 1440)}" fill="none" stroke="${C.gold}" stroke-width="7" stroke-dasharray="18 12"/>`;
-    s += `<path d="${path(800, 1440, 46)}" fill="none" stroke="${C.sky}" stroke-width="4" opacity="0.7"/>`;
-    s += `<line x1="800" y1="200" x2="800" y2="800" stroke="${C.gold}" stroke-width="3" stroke-dasharray="6 10"/>`;
-    return s;
-  },
   "lesson-slide-generator": () => {
     let s = `<rect x="200" y="220" width="560" height="400" fill="${C.panel}" stroke="${C.sky}" stroke-width="3"/>`;
     for (let r = 0; r < 6; r++) s += `<line x1="200" y1="${280 + r * 56}" x2="760" y2="${280 + r * 56}" stroke="${C.line}" stroke-width="2"/>`;
