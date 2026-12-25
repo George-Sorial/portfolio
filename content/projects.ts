@@ -116,7 +116,7 @@ export const projects: Project[] = [
       { label: "Contact area, simulated", value: "17 → 150 cm²" },
     ],
     role: {
-      title: "Foot mechanics",
+      title: "Foot mechanics and hydraulics",
       bullets: [
         "Designed and iterated the stepped concentric soles (0, 6 and 12 mm) and TPU studded caps",
         "Designed the eight-petal flare mechanism, including the ring, hinges and return springs",
@@ -128,7 +128,7 @@ export const projects: Project[] = [
       ],
     },
     facts: {
-      role: "Foot mechanics",
+      role: "Foot mechanics and hydraulics",
       team: "5-person group project",
       stack: ["CAD", "Hydraulics", "Microfluidics", "PETG and TPU printing", "MuJoCo"],
     },
@@ -574,6 +574,59 @@ export const projects: Project[] = [
       ],
     },
     links: { github: "https://github.com/George-Sorial/autonomous-obstacle-course-robot" },
+  },
+  {
+    slug: "lidar-obstacle-avoidance",
+    title: "LiDAR obstacle avoidance in ROS\u00a02 and Gazebo",
+    category: "software",
+    domain: "Simulation",
+    year: "2026",
+    status: "Completed",
+    description:
+      "A simulated robot that explores a building and avoids obstacles using only a 2D LiDAR.",
+    summary:
+      "A differential-drive robot that explores a simulated training academy in Gazebo Harmonic. It has no map and no goal: a ROS 2 node turns each LiDAR scan into a velocity command and keeps the robot clear of walls and furniture.",
+    tags: ["ROS 2", "Gazebo", "LiDAR", "Python"],
+    media: {
+      type: "image",
+      src: "/images/projects/lidar-obstacle-avoidance.webp",
+      alt: "The robot in the corridor of the simulated academy in Gazebo, with rooms and furniture on both sides.",
+      width: 583,
+      height: 364,
+    },
+    facts: {
+      role: "Design and implementation",
+      team: "Individual project",
+      stack: ["ROS 2 Jazzy", "Gazebo Harmonic", "Python", "URDF / xacro", "RViz"],
+    },
+    caseStudy: {
+      problem: [
+        "Drive a robot through an unknown indoor space without hitting anything, using one 2D LiDAR and no map.",
+        "Simple avoidance rules tend to fail in two ways: the robot flickers between driving and turning when an obstacle sits right at the threshold, or it swings left and right in a corner without getting out.",
+      ],
+      approach: [
+        "The robot is described in xacro, with its own mass, inertia, collision and friction, a differential drive and a 360-sample LiDAR with added noise. The world is a 16 × 10 m building with a hall, a corridor, two classrooms and a workshop.",
+        "Ten times a second, the node takes the nearest reading in three sectors: front, left and right. If the front is closer than 0.75 m, the robot stops and turns toward the clearer side. Otherwise it drives forward and steers gently away from any side closer than 0.55 m.",
+        "Two choices deal with the common failures. The robot only drives again once the front is open beyond 1.10 m, which stops the flickering, and it commits to one direction for the whole turn, which stops the swinging in corners.",
+        "It also fails safely. If the newest scan is more than half a second old the robot holds still, and it sends a final stop command on shutdown.",
+      ],
+      results: {
+        figures: [
+          { label: "Control rate", value: "10 Hz" },
+          { label: "Stop distance", value: "0.75 m" },
+          { label: "Distance to drive again", value: "1.10 m" },
+        ],
+        text: [
+          "The robot runs on its own in Gazebo, with the live scan shown in RViz. These figures are design settings: collisions and coverage have not been measured yet.",
+          "The avoidance logic has automated tests that run without a simulator. They cover different LiDAR resolutions, invalid and out-of-range readings, turn direction, committing to a turn and steering away from walls.",
+        ],
+      },
+      next: [
+        "Measure collisions and floor coverage over repeated runs from different starting points.",
+        "Add mapping and a goal, because without them the robot wanders and revisits places.",
+      ],
+    },
+    links: {},
   },
   {
     slug: "openmanipulator-x-kinematics",
