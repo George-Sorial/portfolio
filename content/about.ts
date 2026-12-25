@@ -133,7 +133,6 @@ export const about = {
       label: "Systems & tools",
       items: [
         "Raft consensus, write-ahead logging, chaos testing",
-        "Porcupine linearizability checks",
         "Atomics, lock-free data structures",
         "Cache-line optimisation",
         "perf c2c, ThreadSanitizer, RDTSC timing",

@@ -338,9 +338,9 @@ export const projects: Project[] = [
     year: "2026",
     status: "In progress",
     description:
-      "p99 inter-thread latency cut from 6 μs to 180 ns (33×) with a lock-free SPSC ring buffer.",
+      "How much does a mutex cost, and what does a lock-free ring buy? Eight queue designs in one test harness.",
     summary:
-      "A C++ benchmark suite that replaces a mutex-guarded bounded queue with a lock-free SPSC ring buffer, cutting p99 inter-thread latency from 6 μs to 180 ns at a sustained 8M msg/s, then studies false sharing and cache-line layout.",
+      "A C++20 benchmark suite that compares mutex-based queues with lock-free ring buffers, and measures how memory layout and false sharing affect speed. It is built to give numbers that hold up: pinned threads, exact percentiles and repeated runs.",
     tags: ["C++", "Atomics", "perf"],
     media: img(
       "low-latency-benchmark-suite",
@@ -353,28 +353,28 @@ export const projects: Project[] = [
     },
     caseStudy: {
       problem: [
-        "A mutex-guarded queue puts a lock between threads, and its tail latency shows up in microseconds. The question was how low inter-thread latency can go with a lock-free design, and which memory-layout effects such as false sharing set the limit.",
+        "A mutex-guarded queue puts a lock between threads, so one can hold up the other. The questions are how much that costs, what a lock-free design buys, and which optimisations matter.",
       ],
       approach: [
-        "A mutex-guarded bounded queue is the baseline. It is replaced by a lock-free single-producer / single-consumer ring buffer built on acquire/release atomics. Eight queue variants run in the same harness, including four versions of the ring that differ by one change each, so every optimisation can be measured separately.",
-        "The queues are checked with ThreadSanitizer, AddressSanitizer and a 100M-message soak test. A deliberately broken ring confirms that ThreadSanitizer can catch this kind of bug.",
-        "An open-loop, rate-paced harness with pinned threads and calibrated RDTSC timing drives the benchmarks. Messages go out on a fixed timetable, so a slow queue cannot hide its own worst latencies. Each bottleneck is confirmed with perf c2c HITM counts and top-down analysis before it is optimised.",
+        "A mutex-guarded bounded queue is the baseline. It is compared with a lock-free single-producer / single-consumer ring buffer built on acquire/release atomics. Eight queue variants run in the same harness, including four versions of the ring that differ by one change each, so every optimisation can be measured separately.",
+        "The queues are checked with ThreadSanitizer, AddressSanitizer and a soak test of over 100M messages. A deliberately broken ring confirms that ThreadSanitizer can catch this kind of bug.",
+        "An open-loop, rate-paced harness with pinned threads and calibrated RDTSC timing drives the benchmarks. Messages go out on a fixed timetable, so a slow queue cannot hide its own worst latencies. A profiling script then uses perf counters, perf c2c and flame graphs to find out why a queue is slow.",
         "A false-sharing and cache-line layout study covers cache-line padding and producer-side index caching.",
       ],
       results: {
         figures: [
-          { label: "p99 latency, mutex queue", value: "6 μs" },
-          { label: "p99 latency, lock-free SPSC", value: "180 ns" },
-          { label: "Speed-up", value: "33×" },
-          { label: "Sustained rate", value: "8M msg/s" },
+          { label: "Queue variants compared", value: "8" },
+          { label: "Messages per ring in the soak test", value: "110M" },
+          { label: "Data races found in the queues", value: "0" },
         ],
         text: [
-          "p99 inter-thread message latency fell from 6 μs to 180 ns (33×) at a sustained 8M msg/s on a 12th Gen i3.",
-          "The study isolated a 5× false-sharing penalty, and cache-line padding with producer-side index caching gave a further 40% throughput gain.",
+          "All queues pass their correctness tests, ThreadSanitizer and AddressSanitizer. Each of the four lock-free rings also came through a 110M-message soak test, and ThreadSanitizer caught the deliberately broken ring, as it should.",
+          "Latency and throughput figures are still to come. The suite only endorses numbers from a real machine with a fixed clock speed, not a virtual one.",
         ],
       },
       next: [
-        "Repeat the runs on a second processor, since the results so far come from one machine and one microarchitecture.",
+        "Do the full run on real hardware with a fixed clock speed, and publish the latency and throughput results.",
+        "Profile the results to confirm which cache lines cause each slowdown.",
         "Make consumers do real work between messages, so the caches are not unrealistically warm.",
       ],
     },
