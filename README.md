@@ -158,14 +158,9 @@ Copy the printed `width` and `height` into the `media` entry. Explicit dimension
 page never shifts while images load. `assets-src/` is git-ignored, so only the optimised files
 are committed.
 
-The Raft, low-latency and Grid Oracle diagrams come from `node scripts/generate-diagrams.mjs`.
-Some other images in `public/images/projects/` are still **generated placeholders**. Each is
-labelled "PLACEHOLDER" and can be regenerated with `node scripts/generate-placeholders.mjs`.
-Replace each one with a real photo or render using the same file name, or point `media.src`
-at a new file.
-
-Project images are greyscale by default and turn to colour on hover. To turn that off for an
-image, pass `mono={false}` to `<Media>`.
+Projects without a photo use a diagram drawn by `node scripts/generate-diagrams.mjs`. To replace
+one with a real photo or render, use the same file name (or point `media.src` at a new file) and
+remove its entry from that script, because running the script overwrites the image.
 
 ## Replacing the CV
 

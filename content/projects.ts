@@ -179,7 +179,7 @@ export const projects: Project[] = [
     tags: ["COLMAP", "Open3D", "3DGS"],
     media: img(
       "video-to-3d-reconstruction",
-      "Placeholder diagram of camera poses around a reconstructed point cloud.",
+      "Diagram of two pipelines from one phone video: SLAM to a textured mesh, and Gaussian Splatting to a radiance field, then compared.",
     ),
     facts: {
       role: "Design and implementation",
@@ -440,7 +440,7 @@ export const projects: Project[] = [
     tags: ["RAG", "LLM agents", "LoRA", "Vector search"],
     media: img(
       "research-lab-copilot",
-      "Placeholder diagram of a chat exchange citing retrieved papers.",
+      "Diagram of the assistant: a question goes to an agent loop that calls five tools over hybrid retrieval, then checks its citations before answering.",
     ),
     facts: {
       role: "Design and implementation",
@@ -538,7 +538,7 @@ export const projects: Project[] = [
     tags: ["Apps Script", "JavaScript", "Perplexity API"],
     media: img(
       "lesson-slide-generator",
-      "Placeholder diagram of a spreadsheet feeding generated slide decks.",
+      "Diagram of a Google Sheet of students feeding the Perplexity Sonar API, which produces one slide deck per student.",
     ),
     facts: {
       role: "Design and implementation",
@@ -584,7 +584,7 @@ export const projects: Project[] = [
     tags: ["Arduino", "PID", "UART", "Path planning"],
     media: img(
       "autonomous-obstacle-course",
-      "Placeholder diagram of a robot following a line around an obstacle.",
+      "Diagram of the robot following a line, tracing the edge of an obstacle, rejoining the line and stopping at the goal.",
     ),
     facts: {
       role: "Team lead",
