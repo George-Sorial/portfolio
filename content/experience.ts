@@ -85,6 +85,33 @@ export const experience: Experience[] = [
     group: "roles",
   },
   {
+    role: "Technical Staff",
+    org: "QMUL AI Society",
+    start: "2025-12",
+    end: "2026-05",
+    location: "London",
+    keyFigure: { value: "30+", label: "members upskilled in applied ML" },
+    bullets: [
+      "Upskilled 30+ members in applied ML by designing and delivering 2 hands-on technical workshops covering computer vision (OpenCV, HSV thresholding) and reinforcement learning (PPO, Gymnasium), building all starter code and supporting material from scratch.",
+      "Enabled 80% of workshop attendees to independently build their own ML projects by engineering reusable Python codebases for computer vision and RL sessions, abstracting core concepts into structured, runnable templates.",
+      "Led a 12-person committee tasked with corporate outreach and targeted advertising, expanding the society's sponsor network to secure £5,000+ in financial and in-kind backing while amplifying promotional reach across campus.",
+    ],
+    group: "roles",
+  },
+  {
+    role: "Artificial Intelligence Undergraduate Researcher",
+    org: "QMCUR",
+    start: "2025-07",
+    end: "2025-09",
+    location: "London",
+    keyFigure: { value: "95%", label: "success rate identifying root causes" },
+    bullets: [
+      "Achieved a 95% success rate in identifying root causes of mechanical failures in aircraft components by developing a custom metallographic analysis pipeline; processed 200+ images using HSV thresholding, CLAHE, and Cellpose to extract key ferrite properties across 3 material types.",
+      "Validated material degradation trends by applying ANOVA and Mann-Whitney post-hoc tests (with Bonferroni correction) to micro-structural metrics, generating interactive segmentation visualizations for failure analysis.",
+    ],
+    group: "roles",
+  },
+  {
     role: "Board Member",
     org: "London Initiative for Collegiate AI (LICA): Imperial, UCL, KCL, QMUL, LSE",
     start: "2026-05",
