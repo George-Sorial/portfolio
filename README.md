@@ -169,7 +169,7 @@ image, pass `mono={false}` to `<Media>`.
 
 ## Replacing the CV
 
-`public/George_Sorial_CV.pdf` is currently a **placeholder**. Replace it with your real CV and
+To update `public/George_Sorial_CV.pdf`, replace it with a new PDF (leave your phone number out, as it is public) and
 keep the exact same file name. The nav button and the footer link both point to it. To use a
 different file name, change `site.cvPath` in `content/about.ts`.
 

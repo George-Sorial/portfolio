@@ -46,6 +46,7 @@ export const experience: Experience[] = [
     stealth: true,
     sector: "Computer vision",
     start: "2026-08",
+    location: "London",
     end: "2026-12",
     bullets: [
       "Owned an object-detection system end to end, from training and experiment tracking to a containerised, monitored inference service.",
@@ -65,7 +66,8 @@ export const experience: Experience[] = [
     location: "London",
     keyFigure: { value: "40+", label: "researchers overseen" },
     bullets: [
-      "Lead the lab's 2026–27 research programme, overseeing 40+ researchers across credit-risk modelling, an LLM risk-reporting assistant, medical robotics, and snake and vine robots.",
+      "Built the AI Research Lab's operating structure from zero by recruiting 4 pillar leads, designing a two-stage technical screening process, and selecting 40+ researchers from 200 applicants across AI, biomedical, healthcare, and robotics tracks.",
+      "Converted the society's workshop pipeline into a research pipeline by routing 15 trained members from technical workshops directly into pillar teams, cutting ramp-up time for new researchers.",
       "Building an agentic RAG assistant for the lab, searching its papers and cross-institution partner datasets (Imperial, UCL, KCL, LSE).",
       "Proposed a QMUL Undergraduate Research Lab with PhD/postdoc mentorship.",
     ],
@@ -85,12 +87,13 @@ export const experience: Experience[] = [
   {
     role: "Board Member",
     org: "London Initiative for Collegiate AI (LICA): Imperial, UCL, KCL, QMUL, LSE",
-    start: "2026-09",
+    start: "2026-05",
     location: "London",
     keyFigure: { value: "5", label: "universities" },
     bullets: [
-      "Board member of the London Initiative for Collegiate AI, which connects AI work across Imperial, UCL, KCL, QMUL and LSE.",
-      "[TODO: what you have done on the board, e.g. a cross-university project-tracking database]",
+      "Extended shared compute, research, and sponsorship access to 3,000+ students by consolidating resources across 5 university societies that had each previously sourced and run them alone.",
+      "Secured 10+ speakers from FAANG companies by building and running the initiative's shared cross-university speaker series.",
+      "Launched cross-university hackathons off the pooled resource base, opening events to members of all 5 societies.",
     ],
     group: "leadership",
   },
